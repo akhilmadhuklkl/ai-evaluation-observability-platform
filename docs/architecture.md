@@ -45,3 +45,5 @@ Python, FastAPI, Pydantic, SQLite initially, Pytest, Docker Compose, OpenTelemet
 The interface is a custom web UI served through the FastAPI application. Streamlit is not part of the architecture.
 
 Phoenix is an optional observability backend. The core platform always retains its normalized local trace model; the Phoenix exporter is enabled separately and sends trace payloads to a local Phoenix endpoint. A Phoenix outage must not silently change evaluation scores.
+
+SQLite is the first local persistence layer. Each complete `EvaluationRun` is stored as validated JSON with indexed application, dataset, and timestamp fields. This keeps the initial implementation simple while allowing a later migration to PostgreSQL without changing domain models.

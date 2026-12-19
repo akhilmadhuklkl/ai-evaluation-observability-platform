@@ -12,6 +12,8 @@ The project deliberately does not use Streamlit. The user interface will be a cu
 
 Phoenix export is optional. Start Phoenix locally, set `PHOENIX_ENABLED=true`, and configure `PHOENIX_ENDPOINT` when enabling the exporter. The default test and evaluation workflow remains usable without Phoenix.
 
+Evaluation runs can be persisted locally with `SQLiteTraceStore("data/evaluation.db")`. The store saves complete runs, including traces and scores, and supports lookup by run ID or recent-run listing by application.
+
 ## Evaluation datasets
 
 Evaluation cases are stored as one JSON object per line in a `.jsonl` file. Blank lines and lines beginning with `#` are ignored. Every case must include a unique `case_id` and a non-empty `question`.

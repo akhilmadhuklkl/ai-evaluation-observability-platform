@@ -28,3 +28,4 @@
 - Added baseline-versus-candidate metric comparison with regression tolerances and typed results.
 - Added CI quality gates for minimum scores and baseline regressions with failure exit codes.
 - Added an optional Phoenix exporter boundary with disabled-by-default behavior and fixture-based tests.
+- Added SQLite persistence for complete evaluation runs, traces, and scores.
