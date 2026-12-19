@@ -42,6 +42,31 @@ AI applications can produce plausible answers while still retrieving the wrong e
 - [Contributing](CONTRIBUTING.md)
 - [Changelog](CHANGELOG.md)
 
+## Local quick start
+
+From PowerShell, prepare the optional local configuration files:
+
+```powershell
+Copy-Item .env.example .env
+Copy-Item frontend\.env.example frontend\.env.local
+```
+
+Start the backend in one terminal:
+
+```powershell
+cd "D:\My AI Engineering Projects\ai-evaluation-observability-platform"
+python -m uvicorn app.main:app --host 0.0.0.0 --port 8100
+```
+
+Start the Next.js dashboard in a second terminal:
+
+```powershell
+cd "D:\My AI Engineering Projects\ai-evaluation-observability-platform\frontend"
+npm run dev -- --hostname 0.0.0.0 --port 3100
+```
+
+Open [http://localhost:3100](http://localhost:3100). The FastAPI health check is available at [http://localhost:8100/health](http://localhost:8100/health). Do not add trailing backslashes to PowerShell commands.
+
 ## Design principle
 
 Use an existing open-source observability backend for trace storage and visualization where practical. Build the reusable evaluation, adapter, regression, and CI layers ourselves.
