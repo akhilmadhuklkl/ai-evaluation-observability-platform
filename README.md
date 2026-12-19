@@ -34,6 +34,7 @@ AI applications can produce plausible answers while still retrieving the wrong e
 - [Initial integration targets](docs/integration-targets.md)
 - [Architecture](docs/architecture.md)
 - [Roadmap](docs/roadmap.md)
+- [Sequential task plan](docs/task-plan.md)
 - [Evaluation strategy](docs/evaluation-strategy.md)
 - [Development guide](docs/development.md)
 - [Legacy backend UI notes](app/ui/README.md)
