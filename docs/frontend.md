@@ -16,6 +16,8 @@ The Next.js application is the primary interface. The old `/ui/` static page rem
 
 The dashboard is branded **TraceLens**. It provides run search, score and trace inspection, baseline comparison, JSON export, backend connectivity status, and human review annotations. Use `python scripts/seed_demo_run.py` to populate a fresh local database with a deterministic run for exploration.
 
+If `NEXT_PUBLIC_API_URL` is not set, the dashboard defaults to `http://localhost:8100`, matching the documented FastAPI development port.
+
 The dashboard displays metric health bars and an attention indicator when any score in the selected run fails. A later iteration will compare a selected candidate directly with a saved baseline through a dedicated comparison endpoint.
 
 The baseline comparison panel is now available from each selected run. It compares metric averages, shows candidate deltas, and marks regressions using the backend regression tolerance rules.

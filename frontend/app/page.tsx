@@ -15,7 +15,7 @@ type Run = {
 
 type Trace = { case_id: string; question: string; response?: { answer?: string }; events: unknown[] };
 
-const apiUrl = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
+const apiUrl = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8100";
 
 export default function Dashboard() {
   const [runs, setRuns] = useState<Run[]>([]);
