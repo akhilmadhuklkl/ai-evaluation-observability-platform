@@ -1,0 +1,44 @@
+# AI Evaluation & Observability Platform
+
+Project 14 in my AI Engineering learning journey.
+
+A local-first, vendor-neutral platform for evaluating and observing AI applications. It will connect to existing projects, collect traces, measure answer quality, detect regressions, and enforce quality gates in CI.
+
+## Why this project exists
+
+AI applications can produce plausible answers while still retrieving the wrong evidence, selecting the wrong tool, leaking information, or becoming slower and more expensive. This project makes those behaviors measurable.
+
+## Planned capabilities
+
+- Common adapters for RAG, agent, and tool-calling applications
+- Trace and span collection using OpenTelemetry/OpenInference-compatible concepts
+- Correctness, groundedness, citation, safety, retrieval, and tool-use evaluations
+- Latency, token, and estimated cost tracking
+- Evaluation datasets and repeatable experiment runs
+- Run-to-run regression comparison
+- CI quality gates
+- Phoenix and Langfuse export support
+- Local-first operation with SQLite and Ollama; external APIs are optional
+
+## Project status
+
+🚧 Foundation phase — architecture and implementation are being developed incrementally.
+
+## Documentation
+
+- [Project scope](docs/project-scope.md)
+- [Architecture](docs/architecture.md)
+- [Roadmap](docs/roadmap.md)
+- [Evaluation strategy](docs/evaluation-strategy.md)
+- [Development guide](docs/development.md)
+- [Security and privacy](docs/security.md)
+- [Contributing](CONTRIBUTING.md)
+- [Changelog](CHANGELOG.md)
+
+## Design principle
+
+Use an existing open-source observability backend for trace storage and visualization where practical. Build the reusable evaluation, adapter, regression, and CI layers ourselves.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
