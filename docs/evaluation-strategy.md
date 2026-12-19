@@ -40,6 +40,10 @@ Tool-use cases declare expected tools in `metadata.expected_tools`. The evaluato
 
 Operational metrics are deterministic and do not call a billing provider. Token counts are extracted from provider responses when available, missing counts default to zero, and estimated cost uses caller-supplied input and output rates. Latency evaluation compares recorded response time with a configured maximum threshold. Local models use zero-cost defaults.
 
+## Runner integration
+
+The evaluation runner applies the deterministic evaluators to every case and stores scores with the case ID that produced them. It also aggregates token counts and latency in run metadata. A `max_latency_ms` value in run metadata enables the latency score for that run.
+
 ## Dataset requirements
 
 Datasets should include normal questions, difficult questions, no-answer cases, adversarial cases, tool-use cases, and previously failed cases. Each case must have a stable ID and category so that regressions can be tracked over time.

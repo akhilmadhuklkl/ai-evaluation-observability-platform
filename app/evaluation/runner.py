@@ -4,6 +4,7 @@ import subprocess
 from datetime import UTC, datetime
 
 from app.adapters import AdapterContext, AIApplicationAdapter
+from app.evaluation.scoring import evaluate_case
 from app.models import EvaluationDataset, EvaluationRun
 
 
@@ -30,6 +31,10 @@ class EvaluationRunner:
         started_at = datetime.now(UTC)
         resolved_git_commit = git_commit or self._current_git_commit()
         traces = []
+        scores = []
+        total_input_tokens = 0
+        total_output_tokens = 0
+        total_latency_ms = 0.0
         for case in dataset.cases:
             try:
                 result = self.adapter.run(case, context=context)
@@ -40,16 +45,33 @@ class EvaluationRunner:
                 )
                 raise EvaluationRunnerError(message) from exc
             traces.append(result.trace)
+            case_scores, usage = evaluate_case(
+                case,
+                result.response,
+                max_latency_ms=(metadata or {}).get("max_latency_ms"),
+            )
+            scores.extend(case_scores)
+            total_input_tokens += int(usage["input_tokens"])
+            total_output_tokens += int(usage["output_tokens"])
+            total_latency_ms += float(usage["latency_ms"])
 
         return EvaluationRun(
             application=self.adapter.application_name,
             dataset_id=dataset.dataset_id,
             dataset_version=dataset.version,
+            scores=scores,
             traces=traces,
             model_name=model_name,
             prompt_version=prompt_version,
             git_commit=resolved_git_commit,
-            metadata={"adapter": self.adapter.application_name, **(metadata or {})},
+            metadata={
+                "adapter": self.adapter.application_name,
+                "total_input_tokens": total_input_tokens,
+                "total_output_tokens": total_output_tokens,
+                "total_tokens": total_input_tokens + total_output_tokens,
+                "total_latency_ms": round(total_latency_ms, 2),
+                **(metadata or {}),
+            },
             started_at=started_at,
             completed_at=datetime.now(UTC),
         )

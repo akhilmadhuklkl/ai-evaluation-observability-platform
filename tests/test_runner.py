@@ -73,4 +73,5 @@ def test_runner_uses_explicit_git_commit_and_metadata() -> None:
     )
 
     assert run.git_commit == "abc123"
-    assert run.metadata == {"adapter": "fake-application", "source": "unit-test"}
+    assert run.metadata["adapter"] == "fake-application"
+    assert run.metadata["source"] == "unit-test"

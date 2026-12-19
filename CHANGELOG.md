@@ -22,3 +22,4 @@
 - Added a deterministic safety evaluator for refusal behavior, secret-like output, and unsafe action confirmations.
 - Added a deterministic tool-use evaluator for expected, missing, unexpected, and malformed tool calls.
 - Added latency, token-usage, and estimated-cost metrics with configurable thresholds and pricing.
+- Connected deterministic evaluators and operational usage aggregation to every evaluation run.

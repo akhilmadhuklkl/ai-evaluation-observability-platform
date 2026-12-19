@@ -105,6 +105,7 @@ class EvaluationScore(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     metric: str = Field(min_length=1)
+    case_id: str | None = None
     value: float = Field(ge=0, le=1)
     passed: bool
     explanation: str = ""
