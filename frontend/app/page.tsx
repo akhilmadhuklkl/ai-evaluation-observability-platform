@@ -45,10 +45,16 @@ export default function Dashboard() {
   async function selectRun(run: Run) {
     setSelected(null);
     setTraces([]);
-    const response = await fetch(`${apiUrl}/api/runs/${run.run_id}/traces`);
-    if (response.ok) setTraces(await response.json());
-    setSelected(run);
-    setComparison([]);
+    try {
+      const response = await fetch(`${apiUrl}/api/runs/${run.run_id}/traces`);
+      if (!response.ok) throw new Error(`Unable to load traces (${response.status})`);
+      setTraces(await response.json());
+      setSelected(run);
+      setError(null);
+      setComparison([]);
+    } catch (reason) {
+      setError(reason instanceof Error ? reason.message : "Unable to load traces");
+    }
   }
   async function compareWithBaseline() {
     if (!selected || !baselineId) return;
