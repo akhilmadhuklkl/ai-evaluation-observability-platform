@@ -28,6 +28,10 @@ def test_runner_executes_all_dataset_cases() -> None:
     assert run.dataset_id == "runner-test"
     assert len(run.traces) == 2
     assert run.model_name == "fake-model"
+    assert run.metadata["adapter"] == "fake-application"
+    assert run.started_at is not None
+    assert run.completed_at is not None
+    assert run.completed_at >= run.started_at
 
 
 def test_runner_wraps_adapter_failures() -> None:
@@ -53,3 +57,20 @@ def test_cli_style_dataset_can_be_loaded_and_run(tmp_path: Path) -> None:
     run = EvaluationRunner(FakeApplicationAdapter()).run(dataset)
 
     assert run.traces[0].response is not None
+
+
+def test_runner_uses_explicit_git_commit_and_metadata() -> None:
+    dataset = EvaluationDataset(
+        dataset_id="metadata-test",
+        version="1",
+        cases=[EvaluationCase(case_id="one", question="Hello")],
+    )
+
+    run = EvaluationRunner(FakeApplicationAdapter()).run(
+        dataset,
+        git_commit="abc123",
+        metadata={"source": "unit-test"},
+    )
+
+    assert run.git_commit == "abc123"
+    assert run.metadata == {"adapter": "fake-application", "source": "unit-test"}

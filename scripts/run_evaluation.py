@@ -64,6 +64,11 @@ def main() -> int:
         model_name=args.model_name,
         prompt_version=args.prompt_version,
         git_commit=args.git_commit,
+        metadata=(
+            {"cli": True, "adapter_base_url": args.base_url}
+            if args.base_url
+            else {"cli": True}
+        ),
     )
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(run.model_dump_json(indent=2), encoding="utf-8")

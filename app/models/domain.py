@@ -124,6 +124,7 @@ class EvaluationRun(BaseModel):
     model_name: str | None = None
     prompt_version: str | None = None
     git_commit: str | None = None
+    metadata: dict[str, Any] = Field(default_factory=dict)
     started_at: datetime = Field(default_factory=utc_now)
     completed_at: datetime | None = None
 
