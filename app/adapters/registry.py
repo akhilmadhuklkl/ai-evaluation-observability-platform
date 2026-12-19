@@ -5,12 +5,14 @@ from collections.abc import Callable
 from app.adapters.base import AIApplicationAdapter
 from app.adapters.fake import FakeApplicationAdapter
 from app.adapters.sourcepilot import SourcePilotAdapter
+from app.adapters.tool_calling import ToolCallingAssistantAdapter
 
 AdapterFactory = Callable[[], AIApplicationAdapter]
 
 ADAPTER_FACTORIES: dict[str, AdapterFactory] = {
     "fake": FakeApplicationAdapter,
     "sourcepilot": SourcePilotAdapter,
+    "tool-calling": ToolCallingAssistantAdapter,
 }
 
 

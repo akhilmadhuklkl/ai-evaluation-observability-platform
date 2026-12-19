@@ -39,6 +39,8 @@ The initial adapter calls SourcePilot's local `POST /answer` endpoint. It uses t
 
 Tool-Calling Assistant is the first agent integration target. It receives channel messages, selects validated tools, executes actions, and produces a response. It will help us test tool selection, argument validity, authorization behavior, safety, retries, latency, and final response quality.
 
+The initial adapter calls the local `POST /chat` endpoint and reads its normalized `text`, `conversation_id`, `platform`, and `metadata` fields. Tool names are extracted from the assistant's `tools_called` metadata and represented as normalized tool-call records.
+
 ### Required adapter input
 
 - User message

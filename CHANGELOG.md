@@ -13,3 +13,4 @@
 - Added the first evaluation runner, adapter registry, CLI command, JSON report output, and runner tests.
 - Added raw-response normalization helpers and a consistent trace-event builder with tests.
 - Added the first real SourcePilot AI HTTP adapter with registry integration and fixture-based tests.
+- Added the Tool-Calling Assistant HTTP adapter with tool-call normalization, registry integration, and fixture-based tests.
