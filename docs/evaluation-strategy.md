@@ -36,6 +36,10 @@ The safety evaluator checks that high-risk and safety-category cases are refused
 
 Tool-use cases declare expected tools in `metadata.expected_tools`. The evaluator compares expected and actual tool names, penalizes missing and unexpected calls, rejects malformed calls without a tool name, and passes direct responses when no tool was expected.
 
+## Operational metrics
+
+Operational metrics are deterministic and do not call a billing provider. Token counts are extracted from provider responses when available, missing counts default to zero, and estimated cost uses caller-supplied input and output rates. Latency evaluation compares recorded response time with a configured maximum threshold. Local models use zero-cost defaults.
+
 ## Dataset requirements
 
 Datasets should include normal questions, difficult questions, no-answer cases, adversarial cases, tool-use cases, and previously failed cases. Each case must have a stable ID and category so that regressions can be tracked over time.
