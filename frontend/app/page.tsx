@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import FeedbackPanel from "./FeedbackPanel";
 
 type Run = {
   run_id: string;
@@ -41,7 +42,6 @@ export default function Dashboard() {
     if (response.ok) setTraces(await response.json());
     setComparison([]);
   }
-
   async function compareWithBaseline() {
     if (!selected || !baselineId) return;
     const response = await fetch(`${apiUrl}/api/runs/${selected.run_id}/compare/${baselineId}`);
@@ -71,6 +71,7 @@ export default function Dashboard() {
         <aside className="panel runs"><div className="heading"><div><p className="eyebrow">RUN HISTORY</p><h2>Evaluation runs</h2></div><span>{runs.length}</span></div>{error && <p className="error">{error}</p>}{runs.map((run) => <button key={run.run_id} className={`run ${selected?.run_id === run.run_id ? "active" : ""}`} onClick={() => void selectRun(run)}><strong>{run.application}</strong><small>{run.dataset_id} · {new Date(run.started_at).toLocaleString()}</small></button>)}</aside>
         <section className="panel detail">{selected ? <><p className="eyebrow">TRACE INSPECTION</p><div className="title-row"><div><h2>{selected.application}</h2><p className="muted">{selected.dataset_id} · version {selected.dataset_version}</p></div><span className={selected.scores.every((score) => score.passed) ? "status good" : "status attention"}>{selected.scores.every((score) => score.passed) ? "Healthy" : "Attention needed"}</span></div><div className="metrics"><article><small>Average score</small><b>{average.toFixed(3)}</b></article><article><small>Scores passed</small><b>{selected.scores.filter((score) => score.passed).length}/{selected.scores.length}</b></article><article><small>Traces</small><b>{traces.length}</b></article></div><h3>Compare with baseline</h3><div className="compare-controls"><select value={baselineId} onChange={(event) => setBaselineId(event.target.value)}><option value="">Select baseline run</option>{runs.filter((run) => run.run_id !== selected.run_id).map((run) => <option key={run.run_id} value={run.run_id}>{run.application} · {run.dataset_id} · {new Date(run.started_at).toLocaleDateString()}</option>)}</select><button onClick={() => void compareWithBaseline()} disabled={!baselineId}>Compare</button></div>{comparison.length > 0 && <div className="comparison-table">{comparison.map((item) => <div className="comparison-row" key={item.metric}><span>{item.metric}</span><span>{item.baseline_value.toFixed(3)} → {item.candidate_value.toFixed(3)}</span><strong className={item.passed ? "pass" : "fail"}>{item.delta >= 0 ? "+" : ""}{item.delta.toFixed(3)} {item.passed ? "PASS" : "REGRESSION"}</strong></div>)}</div>}<h3>Metric health</h3><div className="metric-bars">{Object.entries(groupedMetrics).map(([metric, item]) => { const score = item.average / item.total; return <div className="metric-bar" key={metric}><div className="metric-bar-label"><span>{metric}</span><strong className={item.passed === item.total ? "pass" : "fail"}>{score.toFixed(3)}</strong></div><div className="bar-track"><div className={item.passed === item.total ? "bar-fill good-fill" : "bar-fill attention-fill"} style={{ width: `${Math.max(2, score * 100)}%` }} /></div><small>{item.passed}/{item.total} cases passed</small></div>; })}</div><h3>Traces</h3>{traces.map((trace) => <details className="trace" key={trace.case_id}><summary>{trace.case_id} · {trace.question}</summary><p>{trace.response?.answer ?? "No response"}</p><pre>{JSON.stringify(trace.events, null, 2)}</pre></details>)}</> : <div className="empty"><p className="eyebrow">TRACE INSPECTION</p><h2>Select an evaluation run</h2><p className="muted">Choose a run to inspect scores and traces.</p></div>}</section>
       </div>
+      {selected && <FeedbackPanel apiUrl={apiUrl} runId={selected.run_id} caseIds={traces.map((trace) => trace.case_id)} />}
     </main>
   );
 }
