@@ -56,6 +56,7 @@ def test_trace_contains_events_and_normalized_response() -> None:
         ],
         response=NormalizedAIResponse(answer="Refunds take five business days."),
     )
+    assert trace.correlation_id
 
     assert trace.events[0].duration_ms == 12.5
     assert trace.response is not None

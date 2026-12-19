@@ -39,6 +39,7 @@ class PhoenixExporter:
 
         return {
             "trace_id": str(trace.trace_id),
+            "correlation_id": trace.correlation_id,
             "application": trace.application,
             "case_id": trace.case_id,
             "question": trace.question,
@@ -79,6 +80,7 @@ class PhoenixExporter:
             {"key": "ai.application", "value": {"stringValue": trace.application}},
             {"key": "ai.case_id", "value": {"stringValue": trace.case_id}},
             {"key": "ai.question", "value": {"stringValue": trace.question}},
+            {"key": "ai.correlation_id", "value": {"stringValue": trace.correlation_id}},
         ]
         return {
             "resourceSpans": [
