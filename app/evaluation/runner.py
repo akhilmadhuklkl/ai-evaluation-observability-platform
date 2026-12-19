@@ -4,6 +4,7 @@ import subprocess
 from datetime import UTC, datetime
 
 from app.adapters import AdapterContext, AIApplicationAdapter
+from app.evaluation.judge import LLMJudge
 from app.evaluation.scoring import evaluate_case
 from app.models import EvaluationDataset, EvaluationRun, Trace
 
@@ -35,6 +36,7 @@ class EvaluationRunner:
         prompt_version: str | None = None,
         git_commit: str | None = None,
         metadata: dict[str, object] | None = None,
+        judge: LLMJudge | None = None,
     ) -> EvaluationRun:
         started_at = datetime.now(UTC)
         resolved_git_commit = git_commit or self._current_git_commit()
@@ -65,6 +67,8 @@ class EvaluationRunner:
                 result.response,
                 max_latency_ms=(metadata or {}).get("max_latency_ms"),
             )
+            if judge is not None:
+                case_scores.append(judge.evaluate(case, result.response))
             scores.extend(case_scores)
             total_input_tokens += int(usage["input_tokens"])
             total_output_tokens += int(usage["output_tokens"])

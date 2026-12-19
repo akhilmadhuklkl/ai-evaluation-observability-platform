@@ -16,6 +16,8 @@ Langfuse export is also optional and disabled by default. Create a free Langfuse
 
 The CLI can export a run with `--langfuse --langfuse-public-key ... --langfuse-secret-key ...`. You can use `LANGFUSE_PUBLIC_KEY` and `LANGFUSE_SECRET_KEY` environment variables instead. Without `--langfuse`, no remote exporter is created.
 
+LLM-as-a-judge support is optional and provider-neutral. Pass a callable provider to `LLMJudge`; it must return JSON-like data with `value` from 0 to 1, `passed`, and an optional `explanation`. The built-in `DeterministicJudge` is available for offline tests and demos. No judge model or paid API is required by the default runner.
+
 Evaluation runs can be persisted locally with `SQLiteTraceStore("data/evaluation.db")`. The store saves complete runs, including traces and scores, and supports lookup by run ID or recent-run listing by application.
 
 Start the API with `uvicorn app.main:app --reload` and inspect runs through `/api/runs`. The API currently provides read-only inspection; run creation remains owned by the evaluation runner.
