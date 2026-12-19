@@ -36,6 +36,7 @@ AI applications can produce plausible answers while still retrieving the wrong e
 - [Development guide](docs/development.md)
 - [Custom UI notes](app/ui/README.md)
 - [Sample evaluation dataset](datasets/sourcepilot_smoke.jsonl)
+- [Development guide](docs/development.md)
 - [Security and privacy](docs/security.md)
 - [Contributing](CONTRIBUTING.md)
 - [Changelog](CHANGELOG.md)

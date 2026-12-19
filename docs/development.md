@@ -26,6 +26,21 @@ Load a dataset in Python with `load_jsonl_dataset(path, dataset_id="support", ve
 
 Adapters implement `AIApplicationAdapter.run()`. They receive one validated `EvaluationCase` and optionally an `AdapterContext`. They must return an `ApplicationRunResult` with a normalized response and trace. Use `FakeApplicationAdapter` in core tests instead of calling a real model.
 
+## Run an evaluation
+
+The first command-line runner uses the fixture-backed adapter:
+
+```powershell
+python scripts/run_evaluation.py `
+  --adapter fake `
+  --dataset datasets/sourcepilot_smoke.jsonl `
+  --dataset-id sourcepilot-smoke `
+  --version 1.0 `
+  --output reports/sourcepilot-smoke.json
+```
+
+The command writes an `EvaluationRun` JSON report containing the application, dataset metadata, and one trace per case. Real adapters will be registered in the same registry as they are implemented.
+
 ## Quality commands
 
 ```powershell

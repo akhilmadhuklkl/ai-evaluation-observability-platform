@@ -10,3 +10,4 @@
 - Added development configuration, environment defaults, service/API package boundaries, and the custom UI decision. Streamlit is excluded.
 - Added a validated JSONL evaluation dataset loader, a SourcePilot smoke dataset, and loader tests.
 - Added the common application adapter contract, controlled adapter errors, a fixture-backed fake adapter, and adapter tests.
+- Added the first evaluation runner, adapter registry, CLI command, JSON report output, and runner tests.
