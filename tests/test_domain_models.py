@@ -1,4 +1,4 @@
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 import pytest
 from pydantic import ValidationError
@@ -22,7 +22,7 @@ def test_dataset_accepts_valid_cases_and_unique_ids() -> None:
     )
 
     assert dataset.cases[0].category == EvaluationCategory.NORMAL
-    assert dataset.created_at.tzinfo == timezone.utc
+    assert dataset.created_at.tzinfo == UTC
 
 
 def test_dataset_rejects_duplicate_case_ids() -> None:
@@ -73,7 +73,7 @@ def test_score_is_bounded() -> None:
 
 
 def test_explicit_utc_datetime_is_preserved() -> None:
-    timestamp = datetime(2026, 1, 1, tzinfo=timezone.utc)
+    timestamp = datetime(2026, 1, 1, tzinfo=UTC)
     event = TraceEvent(
         event_type=TraceEventType.RESPONSE,
         name="final_response",

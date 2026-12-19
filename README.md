@@ -19,6 +19,7 @@ AI applications can produce plausible answers while still retrieving the wrong e
 - CI quality gates
 - Phoenix and Langfuse export support
 - Local-first operation with SQLite and Ollama; external APIs are optional
+- Custom browser UI built on FastAPI, HTML, CSS, and JavaScript; Streamlit is not used
 
 ## Project status
 
@@ -33,6 +34,7 @@ AI applications can produce plausible answers while still retrieving the wrong e
 - [Roadmap](docs/roadmap.md)
 - [Evaluation strategy](docs/evaluation-strategy.md)
 - [Development guide](docs/development.md)
+- [Custom UI notes](app/ui/README.md)
 - [Security and privacy](docs/security.md)
 - [Contributing](CONTRIBUTING.md)
 - [Changelog](CHANGELOG.md)

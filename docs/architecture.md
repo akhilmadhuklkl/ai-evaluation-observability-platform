@@ -41,3 +41,5 @@ Compares a new run with a baseline and applies configurable thresholds. It produ
 ## Technology direction
 
 Python, FastAPI, Pydantic, SQLite initially, Pytest, Docker Compose, OpenTelemetry-compatible data structures, Phoenix as the first local backend, and Ollama as the default optional local judge.
+
+The interface is a custom web UI served through the FastAPI application. Streamlit is not part of the architecture.
