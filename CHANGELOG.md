@@ -35,3 +35,4 @@
 - Added metric health bars and run-level health status to the Next.js dashboard.
 - Added baseline comparison API and Next.js regression comparison view.
 - Added human feedback labels, SQLite persistence, feedback API endpoints, and annotation tests.
+- Added local CORS configuration for the Next.js frontend on ports 3000 and 3100.

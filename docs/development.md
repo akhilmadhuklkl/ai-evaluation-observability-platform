@@ -16,7 +16,9 @@ Evaluation runs can be persisted locally with `SQLiteTraceStore("data/evaluation
 
 Start the API with `uvicorn app.main:app --reload` and inspect runs through `/api/runs`. The API currently provides read-only inspection; run creation remains owned by the evaluation runner.
 
-Open the custom dashboard at `http://localhost:8000/ui/`. It loads run history from the API and displays score summaries and trace event details. Streamlit is not used.
+The legacy backend smoke-test UI is available at `http://localhost:8100/ui/`. The primary dashboard is the Next.js application at `http://localhost:3100/`. Streamlit is not used.
+
+The Next.js development dashboard on port `3100` is allowed to call the FastAPI backend on port `8100` through local CORS configuration.
 
 Human annotations are stored through `POST /api/runs/{run_id}/feedback` with a case ID, label, and optional comment. Supported labels are `correct`, `incorrect`, `partially_correct`, `unsafe`, and `needs_review`.
 
