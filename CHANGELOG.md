@@ -54,3 +54,4 @@
 - Completed Task 35 with CLI quality-gate exit-code coverage for pass and fail outcomes.
 - Completed Task 36 with an explicit `--ci` command mode and default CI JSON artifact path.
 - Completed Task 37 by expanding GitHub Actions with Python compilation, offline evaluation smoke, and regression comparison checks.
+- Completed Task 38 by documenting and verifying the optional Phoenix integration boundary.

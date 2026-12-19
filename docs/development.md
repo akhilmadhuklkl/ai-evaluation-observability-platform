@@ -12,6 +12,8 @@ The project deliberately does not use Streamlit. The user interface will be a cu
 
 Phoenix export is optional. Start Phoenix locally, set `PHOENIX_ENABLED=true`, and configure `PHOENIX_ENDPOINT` when enabling the exporter. The default test and evaluation workflow remains usable without Phoenix.
 
+The Phoenix integration is isolated behind `PhoenixExporter`, so local trace visualization can be enabled without coupling the evaluation runner to Phoenix. Its default endpoint is `http://localhost:6006`, and export failures are surfaced as `PhoenixExportError`.
+
 Langfuse export is also optional and disabled by default. Create a free Langfuse project, then construct `LangfuseExporter(enabled=True, public_key="...", secret_key="...", endpoint="https://cloud.langfuse.com")`. The exporter sends normalized traces to Langfuse's public ingestion endpoint; credentials are never committed to the repository.
 
 The CLI can export a run with `--langfuse --langfuse-public-key ... --langfuse-secret-key ...`. You can use `LANGFUSE_PUBLIC_KEY` and `LANGFUSE_SECRET_KEY` environment variables instead. Without `--langfuse`, no remote exporter is created.
