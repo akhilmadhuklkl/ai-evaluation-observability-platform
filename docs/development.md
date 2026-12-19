@@ -14,6 +14,8 @@ Phoenix export is optional. Start Phoenix locally, set `PHOENIX_ENABLED=true`, a
 
 Evaluation runs can be persisted locally with `SQLiteTraceStore("data/evaluation.db")`. The store saves complete runs, including traces and scores, and supports lookup by run ID or recent-run listing by application.
 
+Start the API with `uvicorn app.main:app --reload` and inspect runs through `/api/runs`. The API currently provides read-only inspection; run creation remains owned by the evaluation runner.
+
 ## Evaluation datasets
 
 Evaluation cases are stored as one JSON object per line in a `.jsonl` file. Blank lines and lines beginning with `#` are ignored. Every case must include a unique `case_id` and a non-empty `question`.

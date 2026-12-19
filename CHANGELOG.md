@@ -29,3 +29,4 @@
 - Added CI quality gates for minimum scores and baseline regressions with failure exit codes.
 - Added an optional Phoenix exporter boundary with disabled-by-default behavior and fixture-based tests.
 - Added SQLite persistence for complete evaluation runs, traces, and scores.
+- Added read-only FastAPI endpoints for run listing, run details, and trace inspection.

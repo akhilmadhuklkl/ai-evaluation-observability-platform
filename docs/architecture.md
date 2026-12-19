@@ -47,3 +47,5 @@ The interface is a custom web UI served through the FastAPI application. Streaml
 Phoenix is an optional observability backend. The core platform always retains its normalized local trace model; the Phoenix exporter is enabled separately and sends trace payloads to a local Phoenix endpoint. A Phoenix outage must not silently change evaluation scores.
 
 SQLite is the first local persistence layer. Each complete `EvaluationRun` is stored as validated JSON with indexed application, dataset, and timestamp fields. This keeps the initial implementation simple while allowing a later migration to PostgreSQL without changing domain models.
+
+FastAPI exposes read-only run-inspection routes: `GET /api/runs`, `GET /api/runs/{run_id}`, and `GET /api/runs/{run_id}/traces`. The custom UI will consume these routes rather than accessing SQLite directly.
