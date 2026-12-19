@@ -1,3 +1,5 @@
+import subprocess
+import sys
 from pathlib import Path
 
 from app.models import EvaluationRun, EvaluationScore, Trace
@@ -51,3 +53,35 @@ def test_write_markdown_report_creates_parent_directory(tmp_path: Path) -> None:
     assert path == output
     assert output.exists()
     assert "Evaluation Report" in output.read_text(encoding="utf-8")
+
+
+def test_cli_writes_human_readable_markdown_report(tmp_path: Path) -> None:
+    output = tmp_path / "reports" / "run.json"
+    markdown = tmp_path / "reports" / "run.md"
+
+    subprocess.run(
+        [
+            sys.executable,
+            "scripts/run_evaluation.py",
+            "--adapter",
+            "fake",
+            "--dataset",
+            "datasets/synthetic_comprehensive.jsonl",
+            "--dataset-id",
+            "synthetic-comprehensive",
+            "--version",
+            "1.0",
+            "--output",
+            str(output),
+            "--markdown-output",
+            str(markdown),
+        ],
+        check=True,
+        capture_output=True,
+        text=True,
+    )
+
+    content = markdown.read_text(encoding="utf-8")
+    assert content.startswith("# Evaluation Report:")
+    assert "## Metric Summary" in content
+    assert "## Failed Cases" in content
