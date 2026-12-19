@@ -1,7 +1,7 @@
 """Create a deterministic local run so the dashboard is immediately explorable."""
 
-import sys
 import argparse
+import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
