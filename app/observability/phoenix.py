@@ -1,0 +1,69 @@
+"""Optional Phoenix trace exporter.
+
+The exporter is deliberately isolated from the core runner. Phoenix can be
+disabled for fully local JSON-only runs, and export failures do not change the
+evaluation result unless the caller explicitly chooses to raise them.
+"""
+
+from collections.abc import Callable
+from typing import Any
+
+import httpx
+
+from app.models import Trace
+
+
+class PhoenixExportError(RuntimeError):
+    """Raised when a trace cannot be exported to Phoenix."""
+
+
+class PhoenixExporter:
+    """Export normalized traces to a local Phoenix OTLP HTTP endpoint."""
+
+    def __init__(
+        self,
+        endpoint: str = "http://localhost:6006",
+        *,
+        enabled: bool = False,
+        timeout_seconds: float = 10.0,
+        transport: Callable[[str, dict[str, Any]], None] | None = None,
+    ) -> None:
+        self.endpoint = endpoint.rstrip("/")
+        self.enabled = enabled
+        self.timeout_seconds = timeout_seconds
+        self._transport = transport
+
+    @staticmethod
+    def build_payload(trace: Trace) -> dict[str, Any]:
+        """Convert a platform trace to a stable export payload."""
+
+        return {
+            "trace_id": str(trace.trace_id),
+            "application": trace.application,
+            "case_id": trace.case_id,
+            "question": trace.question,
+            "started_at": trace.started_at.isoformat(),
+            "completed_at": trace.completed_at.isoformat() if trace.completed_at else None,
+            "events": [event.model_dump(mode="json") for event in trace.events],
+            "response": trace.response.model_dump(mode="json") if trace.response else None,
+        }
+
+    def export(self, trace: Trace) -> bool:
+        """Export one trace, returning False when the exporter is disabled."""
+
+        if not self.enabled:
+            return False
+        payload = self.build_payload(trace)
+        if self._transport:
+            self._transport("/v1/traces", payload)
+            return True
+        try:
+            response = httpx.post(
+                f"{self.endpoint}/v1/traces",
+                json=payload,
+                timeout=self.timeout_seconds,
+            )
+            response.raise_for_status()
+        except httpx.HTTPError as exc:
+            raise PhoenixExportError("Phoenix trace export failed") from exc
+        return True

@@ -43,3 +43,5 @@ Compares a new run with a baseline and applies configurable thresholds. It produ
 Python, FastAPI, Pydantic, SQLite initially, Pytest, Docker Compose, OpenTelemetry-compatible data structures, Phoenix as the first local backend, and Ollama as the default optional local judge.
 
 The interface is a custom web UI served through the FastAPI application. Streamlit is not part of the architecture.
+
+Phoenix is an optional observability backend. The core platform always retains its normalized local trace model; the Phoenix exporter is enabled separately and sends trace payloads to a local Phoenix endpoint. A Phoenix outage must not silently change evaluation scores.

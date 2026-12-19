@@ -10,6 +10,8 @@ pip install -e ".[dev]"
 
 The project deliberately does not use Streamlit. The user interface will be a custom browser application served through FastAPI, initially using HTML, CSS, and JavaScript and later evolving independently from the Python services.
 
+Phoenix export is optional. Start Phoenix locally, set `PHOENIX_ENABLED=true`, and configure `PHOENIX_ENDPOINT` when enabling the exporter. The default test and evaluation workflow remains usable without Phoenix.
+
 ## Evaluation datasets
 
 Evaluation cases are stored as one JSON object per line in a `.jsonl` file. Blank lines and lines beginning with `#` are ignored. Every case must include a unique `case_id` and a non-empty `question`.
