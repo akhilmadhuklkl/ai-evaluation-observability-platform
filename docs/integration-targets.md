@@ -68,6 +68,8 @@ Tool-Calling Assistant is the first agent integration target. It receives channe
 
 The core evaluation runner must not import internal modules from either application. Each integration will implement the adapter protocol and translate application-specific behavior into normalized platform models. The runner will know only about the adapter, normalized response, trace events, and evaluation case.
 
+The executable contract is `AIApplicationAdapter.run(case, context)`. It returns an `ApplicationRunResult` containing a `NormalizedAIResponse` and a `Trace`. Adapters may use `AdapterContext` for request, conversation, channel, and application metadata.
+
 ## Integration rules
 
 1. Adapters must be optional and independently testable.
@@ -76,6 +78,8 @@ The core evaluation runner must not import internal modules from either applicat
 4. Adapters must redact secrets and sensitive values before trace export.
 5. Application-specific fields may be retained in metadata but must not be required by core evaluators.
 6. A failed application call must produce a structured error result rather than crash the whole evaluation run.
+
+The repository includes `FakeApplicationAdapter` as a fixture-backed implementation. It is used by core tests so the platform can be developed without application credentials or external model calls.
 
 ## Later integration targets
 

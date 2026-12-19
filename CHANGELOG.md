@@ -9,3 +9,4 @@
 - Added the initial typed domain models and validation tests for datasets, responses, traces, scores, runs, and regression results.
 - Added development configuration, environment defaults, service/API package boundaries, and the custom UI decision. Streamlit is excluded.
 - Added a validated JSONL evaluation dataset loader, a SourcePilot smoke dataset, and loader tests.
+- Added the common application adapter contract, controlled adapter errors, a fixture-backed fake adapter, and adapter tests.

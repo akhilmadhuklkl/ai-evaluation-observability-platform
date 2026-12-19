@@ -22,6 +22,10 @@ Example:
 
 Load a dataset in Python with `load_jsonl_dataset(path, dataset_id="support", version="1.0")`. Invalid JSON, invalid cases, empty files, and duplicate IDs fail with a clear `DatasetLoadError`.
 
+## Application adapters
+
+Adapters implement `AIApplicationAdapter.run()`. They receive one validated `EvaluationCase` and optionally an `AdapterContext`. They must return an `ApplicationRunResult` with a normalized response and trace. Use `FakeApplicationAdapter` in core tests instead of calling a real model.
+
 ## Quality commands
 
 ```powershell
