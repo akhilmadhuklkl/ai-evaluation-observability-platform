@@ -10,7 +10,14 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from app.adapters import AdapterContext
 from app.adapters.registry import ADAPTER_FACTORIES, create_adapter
 from app.datasets import load_jsonl_dataset
-from app.evaluation import EvaluationRunner, save_baseline
+from app.evaluation import (
+    EvaluationRunner,
+    check_minimum_scores,
+    check_regressions,
+    compare_runs,
+    load_baseline,
+    save_baseline,
+)
 from app.reports import write_markdown_report
 
 
@@ -35,6 +42,9 @@ def build_parser() -> argparse.ArgumentParser:
         type=Path,
         help="optional path to save this run as a baseline",
     )
+    parser.add_argument("--baseline", type=Path, help="optional baseline to compare against")
+    parser.add_argument("--regression-tolerance", type=float, default=0.0)
+    parser.add_argument("--fail-under", action="append", default=[], metavar="METRIC=VALUE")
     return parser
 
 
@@ -83,6 +93,26 @@ def main() -> int:
         write_markdown_report(run, args.markdown_output)
     if args.save_baseline:
         save_baseline(run, args.save_baseline)
+    failures: list[str] = []
+    thresholds: dict[str, float] = {}
+    for item in args.fail_under:
+        try:
+            metric, value = item.split("=", 1)
+            thresholds[metric] = float(value)
+        except ValueError as exc:
+            raise SystemExit(f"Invalid --fail-under value: {item}; expected METRIC=VALUE") from exc
+    if thresholds:
+        failures.extend(check_minimum_scores(run, thresholds).failures)
+    if args.baseline:
+        comparisons = compare_runs(
+            load_baseline(args.baseline), run, tolerance=args.regression_tolerance
+        )
+        failures.extend(check_regressions(comparisons).failures)
+    if failures:
+        print("QUALITY GATE FAILED")
+        for failure in failures:
+            print(f"- {failure}")
+        return 1
     print(f"Evaluation completed: {len(run.traces)} cases -> {args.output}")
     return 0
 

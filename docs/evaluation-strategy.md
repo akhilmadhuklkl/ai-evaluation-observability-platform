@@ -52,6 +52,10 @@ A baseline is a saved, trusted evaluation run. It contains the dataset version, 
 
 Candidate runs are compared with baselines by averaging each shared metric and calculating `candidate - baseline`. A negative change larger than the configured tolerance is a regression. The comparison requires the same application and dataset ID so unrelated runs cannot be compared accidentally.
 
+## Quality gates
+
+Quality gates are CI-safe: a passing run returns exit code `0`, while a minimum-score failure or regression returns exit code `1` and prints each failure. Gates can enforce absolute metric floors and baseline-relative regression tolerance independently.
+
 ## Dataset requirements
 
 Datasets should include normal questions, difficult questions, no-answer cases, adversarial cases, tool-use cases, and previously failed cases. Each case must have a stable ID and category so that regressions can be tracked over time.
