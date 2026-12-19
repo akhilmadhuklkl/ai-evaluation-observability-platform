@@ -1,5 +1,7 @@
 # AI Evaluation & Observability Platform
 
+[![CI](https://github.com/akhilmadhuklkl/ai-evaluation-observability-platform/actions/workflows/ci.yml/badge.svg)](https://github.com/akhilmadhuklkl/ai-evaluation-observability-platform/actions/workflows/ci.yml)
+
 Project 14 in my AI Engineering learning journey.
 
 A local-first, vendor-neutral platform for evaluating and observing AI applications. It will connect to existing projects, collect traces, measure answer quality, detect regressions, and enforce quality gates in CI.
@@ -66,6 +68,10 @@ npm run dev -- --hostname 0.0.0.0 --port 3100
 ```
 
 Open [http://localhost:3100](http://localhost:3100). The FastAPI health check is available at [http://localhost:8100/health](http://localhost:8100/health). Do not add trailing backslashes to PowerShell commands.
+
+## Automated quality checks
+
+Every push to `master` and every pull request runs the backend test suite and Ruff checks, followed by the frontend ESLint and production build checks.
 
 To populate a fresh local dashboard with a deterministic demo run, execute `python scripts/seed_demo_run.py` from the repository root and click **Refresh runs** in the dashboard. This uses the fixture adapter only; it does not call an external model or require an API key.
 
