@@ -8,6 +8,8 @@ The platform will initially integrate with two existing projects from the AI Eng
 
 SourcePilot AI is the first RAG integration target. It answers questions from uploaded documents and emphasizes evidence-backed responses. It will help us test retrieval, groundedness, citation accuracy, answer correctness, latency, and failure behavior.
 
+The initial adapter calls SourcePilot's local `POST /answer` endpoint. It uses the answer, evidence, citations, usage, mode, and latency fields returned by that endpoint and does not import SourcePilot's internal Python modules. Tests use an injected transport fixture instead of a live server.
+
 ### Required adapter input
 
 - User question

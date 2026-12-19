@@ -12,3 +12,4 @@
 - Added the common application adapter contract, controlled adapter errors, a fixture-backed fake adapter, and adapter tests.
 - Added the first evaluation runner, adapter registry, CLI command, JSON report output, and runner tests.
 - Added raw-response normalization helpers and a consistent trace-event builder with tests.
+- Added the first real SourcePilot AI HTTP adapter with registry integration and fixture-based tests.
