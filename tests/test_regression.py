@@ -50,6 +50,17 @@ def test_compare_runs_allows_configured_tolerance() -> None:
     assert correctness.threshold == 0.1
 
 
+def test_compare_runs_marks_metric_improvement_as_passing() -> None:
+    baseline = make_run("sourcepilot-ai", "support", 0.7, 0.8)
+    candidate = make_run("sourcepilot-ai", "support", 0.9, 0.8)
+
+    results = compare_runs(baseline, candidate)
+
+    correctness = next(result for result in results if result.metric == "correctness")
+    assert correctness.delta == 0.2
+    assert correctness.passed is True
+
+
 def test_compare_runs_rejects_different_application_or_dataset() -> None:
     baseline = make_run("sourcepilot-ai", "support", 0.9, 1.0)
 
