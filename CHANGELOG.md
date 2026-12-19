@@ -8,3 +8,4 @@
 - Defined SourcePilot AI and Tool-Calling Assistant as the first integration targets and documented their adapter boundaries.
 - Added the initial typed domain models and validation tests for datasets, responses, traces, scores, runs, and regression results.
 - Added development configuration, environment defaults, service/API package boundaries, and the custom UI decision. Streamlit is excluded.
+- Added a validated JSONL evaluation dataset loader, a SourcePilot smoke dataset, and loader tests.

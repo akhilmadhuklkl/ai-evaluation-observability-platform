@@ -10,6 +10,18 @@ pip install -e ".[dev]"
 
 The project deliberately does not use Streamlit. The user interface will be a custom browser application served through FastAPI, initially using HTML, CSS, and JavaScript and later evolving independently from the Python services.
 
+## Evaluation datasets
+
+Evaluation cases are stored as one JSON object per line in a `.jsonl` file. Blank lines and lines beginning with `#` are ignored. Every case must include a unique `case_id` and a non-empty `question`.
+
+Example:
+
+```json
+{"case_id":"refund-001","question":"How long do refunds take?","expected_answer":"Refunds take 5 business days.","category":"normal"}
+```
+
+Load a dataset in Python with `load_jsonl_dataset(path, dataset_id="support", version="1.0")`. Invalid JSON, invalid cases, empty files, and duplicate IDs fail with a clear `DatasetLoadError`.
+
 ## Quality commands
 
 ```powershell
