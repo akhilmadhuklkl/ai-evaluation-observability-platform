@@ -78,3 +78,15 @@ def test_feedback_api_rejects_unknown_run(tmp_path: Path, monkeypatch) -> None:
 
     assert response.status_code == 404
     assert response.json()["detail"] == "Evaluation run not found"
+
+
+def test_feedback_api_lists_unknown_run_as_not_found(tmp_path: Path, monkeypatch) -> None:
+    store = SQLiteTraceStore(tmp_path / "feedback.db")
+    monkeypatch.setattr(runs, "_store", lambda: store)
+
+    response = TestClient(app).get(
+        "/api/runs/00000000-0000-0000-0000-000000000003/feedback"
+    )
+
+    assert response.status_code == 404
+    assert response.json()["detail"] == "Evaluation run not found"
