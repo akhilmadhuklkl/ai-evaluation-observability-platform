@@ -40,3 +40,19 @@ def test_compare_endpoint_returns_404_for_missing_run(tmp_path: Path, monkeypatc
     response = TestClient(app).get("/api/runs/missing/compare/also-missing")
 
     assert response.status_code == 404
+
+
+def test_compare_endpoint_rejects_negative_tolerance(tmp_path: Path, monkeypatch) -> None:
+    store = SQLiteTraceStore(tmp_path / "runs.db")
+    baseline = make_run(0.9)
+    candidate = make_run(0.8)
+    store.save_run(baseline)
+    store.save_run(candidate)
+    monkeypatch.setattr(runs, "_store", lambda: store)
+
+    response = TestClient(app).get(
+        f"/api/runs/{candidate.run_id}/compare/{baseline.run_id}",
+        params={"tolerance": -0.1},
+    )
+
+    assert response.status_code == 422
