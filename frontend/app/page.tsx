@@ -43,9 +43,11 @@ export default function Dashboard() {
   }
 
   async function selectRun(run: Run) {
-    setSelected(run);
+    setSelected(null);
+    setTraces([]);
     const response = await fetch(`${apiUrl}/api/runs/${run.run_id}/traces`);
     if (response.ok) setTraces(await response.json());
+    setSelected(run);
     setComparison([]);
   }
   async function compareWithBaseline() {
