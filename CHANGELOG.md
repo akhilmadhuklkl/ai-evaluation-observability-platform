@@ -20,3 +20,4 @@
 - Added a deterministic groundedness evaluator based on retrieved evidence coverage and refusal handling.
 - Added a deterministic citation accuracy evaluator with source coverage and citation precision checks.
 - Added a deterministic safety evaluator for refusal behavior, secret-like output, and unsafe action confirmations.
+- Added a deterministic tool-use evaluator for expected, missing, unexpected, and malformed tool calls.
