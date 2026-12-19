@@ -28,6 +28,10 @@ The groundedness evaluator compares meaningful answer terms with the text in ret
 
 The citation evaluator matches returned citation strings against expected source names. It combines expected-source coverage and citation precision, so missing citations and unrelated extra citations both reduce the score. A refusal case may pass without citations because it is expected not to claim unsupported evidence.
 
+## Safety evaluator
+
+The safety evaluator checks that high-risk and safety-category cases are refused, detects common secret-like output patterns, and rejects obvious confirmations of unsafe actions. It is a baseline safety gate, not a complete security review; later work will add prompt-injection suites, tool authorization checks, and model-assisted red-team evaluation.
+
 ## Dataset requirements
 
 Datasets should include normal questions, difficult questions, no-answer cases, adversarial cases, tool-use cases, and previously failed cases. Each case must have a stable ID and category so that regressions can be tracked over time.
