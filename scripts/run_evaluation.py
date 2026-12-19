@@ -11,6 +11,7 @@ from app.adapters import AdapterContext
 from app.adapters.registry import ADAPTER_FACTORIES, create_adapter
 from app.datasets import load_jsonl_dataset
 from app.evaluation import EvaluationRunner
+from app.reports import write_markdown_report
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -28,6 +29,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--prompt-version", default=None)
     parser.add_argument("--git-commit", default=None)
     parser.add_argument("--output", type=Path, help="JSON report output path")
+    parser.add_argument("--markdown-output", type=Path, help="optional Markdown report output path")
     return parser
 
 
@@ -72,6 +74,8 @@ def main() -> int:
     )
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(run.model_dump_json(indent=2), encoding="utf-8")
+    if args.markdown_output:
+        write_markdown_report(run, args.markdown_output)
     print(f"Evaluation completed: {len(run.traces)} cases -> {args.output}")
     return 0
 

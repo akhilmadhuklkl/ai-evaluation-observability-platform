@@ -41,6 +41,8 @@ python scripts/run_evaluation.py `
 
 The command writes an `EvaluationRun` JSON report containing the application, dataset metadata, and one trace per case. List available adapters with:
 
+Add `--markdown-output reports/run.md` to write a human-readable Markdown report with metric summaries, failed cases, and run metadata.
+
 Each run also records the adapter name, model name when supplied, prompt version when supplied, Git commit when available, start and completion timestamps, and safe execution metadata. Pass `--git-commit` to override automatic Git detection for CI or an external build system.
 
 ```powershell
