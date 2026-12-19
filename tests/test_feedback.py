@@ -47,3 +47,20 @@ def test_feedback_api_creates_and_lists_annotations(tmp_path: Path, monkeypatch)
     assert created.json()["label"] == "needs_review"
     assert listed.status_code == 200
     assert listed.json()[0]["comment"] == "Check citation"
+
+
+def test_feedback_api_rejects_mismatched_run_id(tmp_path: Path, monkeypatch) -> None:
+    store = SQLiteTraceStore(tmp_path / "feedback.db")
+    run = EvaluationRun(application="app", dataset_id="data", dataset_version="1")
+    store.save_run(run)
+    monkeypatch.setattr(runs, "_store", lambda: store)
+
+    payload = {
+        "run_id": "00000000-0000-0000-0000-000000000001",
+        "case_id": "case-1",
+        "label": "incorrect",
+    }
+    response = TestClient(app).post(f"/api/runs/{run.run_id}/feedback", json=payload)
+
+    assert response.status_code == 400
+    assert "does not match URL" in response.json()["detail"]
