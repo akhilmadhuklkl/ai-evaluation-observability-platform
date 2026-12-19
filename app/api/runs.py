@@ -3,7 +3,7 @@
 from fastapi import APIRouter, HTTPException, Query
 
 from app.evaluation import compare_runs
-from app.models import EvaluationRun
+from app.models import EvaluationRun, HumanFeedback
 from app.storage import SQLiteTraceStore
 
 router = APIRouter(prefix="/api/runs", tags=["evaluation-runs"])
@@ -11,6 +11,23 @@ router = APIRouter(prefix="/api/runs", tags=["evaluation-runs"])
 
 def _store() -> SQLiteTraceStore:
     return SQLiteTraceStore("data/evaluation.db")
+
+
+@router.post("/{run_id}/feedback", response_model=HumanFeedback, status_code=201)
+def create_feedback(run_id: str, feedback: HumanFeedback) -> HumanFeedback:
+    if str(feedback.run_id) != run_id:
+        raise HTTPException(status_code=400, detail="Feedback run_id does not match URL")
+    if _store().get_run(run_id) is None:
+        raise HTTPException(status_code=404, detail="Evaluation run not found")
+    _store().save_feedback(feedback)
+    return feedback
+
+
+@router.get("/{run_id}/feedback", response_model=list[HumanFeedback])
+def list_feedback(run_id: str, case_id: str | None = None) -> list[HumanFeedback]:
+    if _store().get_run(run_id) is None:
+        raise HTTPException(status_code=404, detail="Evaluation run not found")
+    return _store().list_feedback(run_id, case_id=case_id)
 
 
 @router.get("", response_model=list[EvaluationRun])

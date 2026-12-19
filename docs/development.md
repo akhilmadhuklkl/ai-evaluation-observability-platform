@@ -18,6 +18,8 @@ Start the API with `uvicorn app.main:app --reload` and inspect runs through `/ap
 
 Open the custom dashboard at `http://localhost:8000/ui/`. It loads run history from the API and displays score summaries and trace event details. Streamlit is not used.
 
+Human annotations are stored through `POST /api/runs/{run_id}/feedback` with a case ID, label, and optional comment. Supported labels are `correct`, `incorrect`, `partially_correct`, `unsafe`, and `needs_review`.
+
 ## Evaluation datasets
 
 Evaluation cases are stored as one JSON object per line in a `.jsonl` file. Blank lines and lines beginning with `#` are ignored. Every case must include a unique `case_id` and a non-empty `question`.

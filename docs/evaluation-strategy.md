@@ -56,6 +56,10 @@ Candidate runs are compared with baselines by averaging each shared metric and c
 
 Quality gates are CI-safe: a passing run returns exit code `0`, while a minimum-score failure or regression returns exit code `1` and prints each failure. Gates can enforce absolute metric floors and baseline-relative regression tolerance independently.
 
+## Human feedback
+
+Human feedback is stored separately from automated scores so reviewers can correct or contextualize model-based results without mutating the original evaluation run. Each annotation identifies the run, case, label, reviewer, timestamp, and optional comment.
+
 ## Dataset requirements
 
 Datasets should include normal questions, difficult questions, no-answer cases, adversarial cases, tool-use cases, and previously failed cases. Each case must have a stable ID and category so that regressions can be tracked over time.

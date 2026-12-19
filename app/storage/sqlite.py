@@ -3,7 +3,7 @@
 import sqlite3
 from pathlib import Path
 
-from app.models import EvaluationRun
+from app.models import EvaluationRun, HumanFeedback
 
 
 class SQLiteTraceStore:
@@ -34,6 +34,16 @@ class SQLiteTraceStore:
                 );
                 CREATE INDEX IF NOT EXISTS idx_runs_application ON evaluation_runs(application);
                 CREATE INDEX IF NOT EXISTS idx_runs_dataset ON evaluation_runs(dataset_id);
+                CREATE TABLE IF NOT EXISTS human_feedback (
+                    feedback_id TEXT PRIMARY KEY,
+                    run_id TEXT NOT NULL,
+                    case_id TEXT NOT NULL,
+                    label TEXT NOT NULL,
+                    reviewer TEXT NOT NULL,
+                    created_at TEXT NOT NULL,
+                    payload TEXT NOT NULL
+                );
+                CREATE INDEX IF NOT EXISTS idx_feedback_run ON human_feedback(run_id);
                 """
             )
 
@@ -79,3 +89,29 @@ class SQLiteTraceStore:
         with self._connect() as connection:
             rows = connection.execute(query, parameters).fetchall()
         return [EvaluationRun.model_validate_json(row["payload"]) for row in rows]
+
+    def save_feedback(self, feedback: HumanFeedback) -> None:
+        with self._connect() as connection:
+            connection.execute(
+                """
+                INSERT OR REPLACE INTO human_feedback
+                    (feedback_id, run_id, case_id, label, reviewer, created_at, payload)
+                VALUES (?, ?, ?, ?, ?, ?, ?)
+                """,
+                (
+                    str(feedback.feedback_id), str(feedback.run_id), feedback.case_id,
+                    feedback.label.value, feedback.reviewer, feedback.created_at.isoformat(),
+                    feedback.model_dump_json(),
+                ),
+            )
+
+    def list_feedback(self, run_id: str, *, case_id: str | None = None) -> list[HumanFeedback]:
+        query = "SELECT payload FROM human_feedback WHERE run_id = ?"
+        parameters: tuple[object, ...] = (run_id,)
+        if case_id:
+            query += " AND case_id = ?"
+            parameters += (case_id,)
+        query += " ORDER BY created_at DESC"
+        with self._connect() as connection:
+            rows = connection.execute(query, parameters).fetchall()
+        return [HumanFeedback.model_validate_json(row["payload"]) for row in rows]

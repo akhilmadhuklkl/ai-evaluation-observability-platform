@@ -10,6 +10,7 @@ from .domain import (
     Trace,
     TraceEvent,
 )
+from .feedback import FeedbackLabel, HumanFeedback
 
 __all__ = [
     "EvaluationCase",
@@ -20,4 +21,6 @@ __all__ = [
     "RegressionResult",
     "Trace",
     "TraceEvent",
+    "FeedbackLabel",
+    "HumanFeedback",
 ]
