@@ -36,3 +36,4 @@
 - Added baseline comparison API and Next.js regression comparison view.
 - Added human feedback labels, SQLite persistence, feedback API endpoints, and annotation tests.
 - Added local CORS configuration for the Next.js frontend on ports 3000 and 3100.
+- Reconciled the roadmap with the completed evaluation, observability, CI, dashboard, adapter, and feedback capabilities; Langfuse export remains the next integration milestone.

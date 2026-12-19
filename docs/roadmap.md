@@ -2,45 +2,45 @@
 
 ## Phase 0 — Foundation
 
-- [ ] Repository structure and documentation
-- [ ] Project configuration and quality tools
-- [ ] Domain models for datasets, traces, runs, and scores
+- [x] Repository structure and documentation
+- [x] Project configuration and quality tools
+- [x] Domain models for datasets, traces, runs, and scores
 
 ## Phase 1 — Evaluation runner
 
-- [ ] JSONL dataset loader
-- [ ] Adapter protocol
-- [ ] CLI evaluation command
-- [ ] JSON report output
-- [ ] Unit tests
+- [x] JSONL dataset loader
+- [x] Adapter protocol
+- [x] CLI evaluation command
+- [x] JSON report output
+- [x] Unit tests
 
 ## Phase 2 — Core metrics
 
-- [ ] Correctness evaluator
-- [ ] Groundedness evaluator
-- [ ] Citation evaluator
-- [ ] Safety evaluator
-- [ ] Tool-use evaluator
-- [ ] Latency and cost metrics
+- [x] Correctness evaluator
+- [x] Groundedness evaluator
+- [x] Citation evaluator
+- [x] Safety evaluator
+- [x] Tool-use evaluator
+- [x] Latency and cost metrics
 
 ## Phase 3 — Observability
 
-- [ ] Structured trace events
-- [ ] SQLite persistence
-- [ ] Phoenix exporter
-- [ ] Trace inspection API
+- [x] Structured trace events
+- [x] SQLite persistence
+- [x] Phoenix exporter
+- [x] Trace inspection API
 
 ## Phase 4 — Regression and CI
 
-- [ ] Baseline comparison
-- [ ] Threshold configuration
-- [ ] CI-friendly exit codes
-- [ ] GitHub Actions workflow
+- [x] Baseline comparison
+- [x] Threshold configuration
+- [x] CI-friendly exit codes
+- [x] GitHub Actions workflow
 
 ## Phase 5 — Dashboard and integrations
 
-- [ ] Run comparison dashboard
-- [ ] SourcePilot adapter
-- [ ] Tool-Calling Assistant adapter
+- [x] Run comparison dashboard
+- [x] SourcePilot adapter
+- [x] Tool-Calling Assistant adapter
 - [ ] Langfuse exporter
-- [ ] Human feedback annotations
+- [x] Human feedback annotations
