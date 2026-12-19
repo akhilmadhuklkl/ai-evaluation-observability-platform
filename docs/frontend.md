@@ -1,6 +1,6 @@
 # Frontend
 
-The primary user interface is a Next.js 16 App Router application in `frontend/`. It uses TypeScript, Tailwind CSS v4, ESLint, and Turbopack. FastAPI remains the backend API and persistence boundary.
+The primary user interface is a Next.js 16 App Router application in `frontend/`. It uses TypeScript, Tailwind CSS v4, ESLint, and Turbopack. FastAPI remains the backend API and persistence boundary. Run the backend on port `8100` and the dashboard on port `3100` during local development.
 
 ## Local setup
 
