@@ -45,3 +45,4 @@
 - Completed Task 26 with an offline end-to-end workflow test covering dataset loading, evaluation, judging, SQLite persistence, and Markdown reporting without external APIs.
 - Added Task 27's comprehensive synthetic JSONL dataset covering normal, difficult, no-answer, citation, safety, tool-calling, and prompt-injection cases.
 - Completed Task 28 with a unified score-contract regression test covering value, pass/fail, explanation, evaluator identity/version, and case ID.
+- Completed Task 29 with CLI JSON-report contract coverage for metadata, scores, and traces.
