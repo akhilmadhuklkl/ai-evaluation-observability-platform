@@ -90,3 +90,19 @@ def test_feedback_api_lists_unknown_run_as_not_found(tmp_path: Path, monkeypatch
 
     assert response.status_code == 404
     assert response.json()["detail"] == "Evaluation run not found"
+
+
+def test_feedback_api_filters_annotations_by_case(tmp_path: Path, monkeypatch) -> None:
+    store = SQLiteTraceStore(tmp_path / "feedback.db")
+    run = EvaluationRun(application="app", dataset_id="data", dataset_version="1")
+    store.save_run(run)
+    store.save_feedback(HumanFeedback(run_id=run.run_id, case_id="case-1", label="correct"))
+    store.save_feedback(HumanFeedback(run_id=run.run_id, case_id="case-2", label="incorrect"))
+    monkeypatch.setattr(runs, "_store", lambda: store)
+
+    response = TestClient(app).get(
+        f"/api/runs/{run.run_id}/feedback", params={"case_id": "case-2"}
+    )
+
+    assert response.status_code == 200
+    assert [item["case_id"] for item in response.json()] == ["case-2"]
