@@ -33,3 +33,4 @@
 - Added the custom browser UI foundation for run history, score summaries, and trace inspection. Streamlit is not used.
 - Added the primary Next.js 16 App Router frontend with TypeScript and Tailwind CSS.
 - Added metric health bars and run-level health status to the Next.js dashboard.
+- Added baseline comparison API and Next.js regression comparison view.
