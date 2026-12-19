@@ -8,7 +8,8 @@
 - Apply access controls before exposing traces in a shared environment.
 - Keep local development data separate from production data.
 - Document retention and deletion behavior before collecting real user traces.
-# Configuration and secrets
+
+## Configuration and secrets
 
 Copy `.env.example` to `.env` for local backend configuration and copy `frontend/.env.example` to `frontend/.env.local` for the dashboard API URL. Both destination files are ignored by Git.
 
