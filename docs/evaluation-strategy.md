@@ -48,6 +48,10 @@ The evaluation runner applies the deterministic evaluators to every case and sto
 
 A baseline is a saved, trusted evaluation run. It contains the dataset version, application, scores, traces, Git commit, and run metadata. Baselines are immutable by convention: create a new baseline file when the expected behavior intentionally changes rather than overwriting historical evidence.
 
+## Regression comparison
+
+Candidate runs are compared with baselines by averaging each shared metric and calculating `candidate - baseline`. A negative change larger than the configured tolerance is a regression. The comparison requires the same application and dataset ID so unrelated runs cannot be compared accidentally.
+
 ## Dataset requirements
 
 Datasets should include normal questions, difficult questions, no-answer cases, adversarial cases, tool-use cases, and previously failed cases. Each case must have a stable ID and category so that regressions can be tracked over time.
