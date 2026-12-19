@@ -53,7 +53,9 @@ def test_run_api_lists_traces_and_returns_404(tmp_path: Path, monkeypatch) -> No
 def test_run_api_applies_application_filter_and_limit(tmp_path: Path, monkeypatch) -> None:
     store = SQLiteTraceStore(tmp_path / "runs.db")
     for application in ("alpha", "alpha", "beta"):
-        store.save_run(EvaluationRun(application=application, dataset_id="demo", dataset_version="1"))
+        store.save_run(
+            EvaluationRun(application=application, dataset_id="demo", dataset_version="1")
+        )
     monkeypatch.setattr(runs, "_store", lambda: store)
 
     response = TestClient(app).get("/api/runs", params={"application": "alpha", "limit": 1})
