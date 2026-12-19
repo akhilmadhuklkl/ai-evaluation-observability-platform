@@ -63,3 +63,11 @@ def test_run_api_applies_application_filter_and_limit(tmp_path: Path, monkeypatc
     assert response.status_code == 200
     assert len(response.json()) == 1
     assert response.json()[0]["application"] == "alpha"
+
+
+def test_run_api_rejects_invalid_limits() -> None:
+    client = TestClient(app)
+
+    for limit in (0, -1, 201):
+        response = client.get("/api/runs", params={"limit": limit})
+        assert response.status_code == 422
