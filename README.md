@@ -73,7 +73,7 @@ Open [http://localhost:3100](http://localhost:3100). The FastAPI health check is
 
 Every push to `master` and every pull request runs the backend test suite and Ruff checks, followed by the frontend ESLint and production build checks.
 
-To populate a fresh local dashboard with a deterministic demo run, execute `python scripts/seed_demo_run.py` from the repository root and click **Refresh runs** in the dashboard. This uses the fixture adapter only; it does not call an external model or require an API key.
+To populate a fresh local dashboard with a deterministic demo run, execute `python scripts/seed_demo_run.py` from the repository root and click **Refresh runs** in the dashboard. This uses the fixture adapter only; it does not call an external model or require an API key. Use `--database path/to/demo.db` or `--dataset path/to/cases.jsonl` to override the defaults.
 
 ## Design principle
 

@@ -1,6 +1,7 @@
 """Create a deterministic local run so the dashboard is immediately explorable."""
 
 import sys
+import argparse
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -12,8 +13,12 @@ from app.storage import SQLiteTraceStore
 
 
 def main() -> int:
+    parser = argparse.ArgumentParser(description="Seed a deterministic local evaluation run")
+    parser.add_argument("--dataset", default="datasets/sourcepilot_smoke.jsonl")
+    parser.add_argument("--database", default="data/evaluation.db")
+    args = parser.parse_args()
     dataset = load_jsonl_dataset(
-        "datasets/sourcepilot_smoke.jsonl",
+        args.dataset,
         dataset_id="sourcepilot-smoke",
         version="1.0",
         description="Deterministic local dashboard demo",
@@ -24,7 +29,7 @@ def main() -> int:
         prompt_version="demo-1",
         metadata={"demo": True},
     )
-    SQLiteTraceStore("data/evaluation.db").save_run(run)
+    SQLiteTraceStore(args.database).save_run(run)
     print(f"Demo run saved: {run.run_id}")
     return 0
 
