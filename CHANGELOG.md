@@ -51,3 +51,4 @@
 - Completed Task 32 with CLI coverage for comparing a candidate evaluation run to a saved baseline.
 - Completed Task 33 with explicit regression coverage for quality drops and quality improvements.
 - Completed Task 34 with multi-metric configurable quality-threshold coverage.
+- Completed Task 35 with CLI quality-gate exit-code coverage for pass and fail outcomes.
