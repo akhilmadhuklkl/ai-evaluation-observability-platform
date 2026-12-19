@@ -39,7 +39,13 @@ python scripts/run_evaluation.py `
   --output reports/sourcepilot-smoke.json
 ```
 
-The command writes an `EvaluationRun` JSON report containing the application, dataset metadata, and one trace per case. Real adapters will be registered in the same registry as they are implemented.
+The command writes an `EvaluationRun` JSON report containing the application, dataset metadata, and one trace per case. List available adapters with:
+
+```powershell
+python scripts/run_evaluation.py --list-adapters
+```
+
+Run SourcePilot against a local API with `--adapter sourcepilot --base-url http://localhost:8001`. If authentication is enabled, provide `--auth-token` or set `SOURCEPILOT_AUTH_TOKEN`. Run the Tool-Calling Assistant with `--adapter tool-calling --base-url http://localhost:8000`.
 
 ## Quality commands
 

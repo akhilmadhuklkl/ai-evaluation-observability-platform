@@ -1,12 +1,14 @@
 """Run an evaluation dataset from the command line."""
 
 import argparse
+import os
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from app.adapters.registry import create_adapter
+from app.adapters import AdapterContext
+from app.adapters.registry import ADAPTER_FACTORIES, create_adapter
 from app.datasets import load_jsonl_dataset
 from app.evaluation import EvaluationRunner
 
@@ -14,27 +16,51 @@ from app.evaluation import EvaluationRunner
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="Run an AI application evaluation dataset")
     parser.add_argument("--adapter", default="fake", help="registered application adapter")
-    parser.add_argument("--dataset", required=True, type=Path, help="path to a JSONL dataset")
-    parser.add_argument("--dataset-id", required=True, help="stable dataset identifier")
-    parser.add_argument("--version", required=True, help="dataset version")
+    parser.add_argument("--list-adapters", action="store_true", help="list adapters and exit")
+    parser.add_argument("--base-url", default=None, help="target application base URL")
+    parser.add_argument("--auth-token", default=None, help="optional SourcePilot bearer token")
+    parser.add_argument("--conversation-id", default=None, help="conversation ID for chat adapters")
+    parser.add_argument("--dataset", type=Path, help="path to a JSONL dataset")
+    parser.add_argument("--dataset-id", help="stable dataset identifier")
+    parser.add_argument("--version", help="dataset version")
     parser.add_argument("--description", default="", help="dataset description")
     parser.add_argument("--model-name", default=None)
     parser.add_argument("--prompt-version", default=None)
     parser.add_argument("--git-commit", default=None)
-    parser.add_argument("--output", required=True, type=Path, help="JSON report output path")
+    parser.add_argument("--output", type=Path, help="JSON report output path")
     return parser
 
 
 def main() -> int:
-    args = build_parser().parse_args()
+    parser = build_parser()
+    args = parser.parse_args()
+    if args.list_adapters:
+        for name in sorted(ADAPTER_FACTORIES):
+            print(name)
+        return 0
+    missing = [
+        name for name in ("dataset", "dataset_id", "version", "output")
+        if getattr(args, name) is None
+    ]
+    if missing:
+        formatted = ", ".join("--" + name.replace("_", "-") for name in missing)
+        parser.error(f"missing required arguments: {formatted}")
     dataset = load_jsonl_dataset(
         args.dataset,
         dataset_id=args.dataset_id,
         version=args.version,
         description=args.description,
     )
-    run = EvaluationRunner(create_adapter(args.adapter)).run(
+    adapter_options = {}
+    if args.base_url:
+        adapter_options["base_url"] = args.base_url
+    if args.auth_token and args.adapter == "sourcepilot":
+        adapter_options["auth_token"] = args.auth_token
+    elif args.adapter == "sourcepilot":
+        adapter_options["auth_token"] = os.getenv("SOURCEPILOT_AUTH_TOKEN")
+    run = EvaluationRunner(create_adapter(args.adapter, **adapter_options)).run(
         dataset,
+        context=AdapterContext(conversation_id=args.conversation_id),
         model_name=args.model_name,
         prompt_version=args.prompt_version,
         git_commit=args.git_commit,

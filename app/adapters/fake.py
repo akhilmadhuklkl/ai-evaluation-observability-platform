@@ -7,7 +7,7 @@ from app.models import EvaluationCase, NormalizedAIResponse, Trace
 class FakeApplicationAdapter(AIApplicationAdapter):
     application_name = "fake-application"
 
-    def __init__(self, answer: str = "Test answer") -> None:
+    def __init__(self, answer: str = "Test answer", **_: object) -> None:
         self.answer = answer
 
     def run(
