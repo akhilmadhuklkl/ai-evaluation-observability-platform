@@ -16,6 +16,10 @@
 
 Deterministic checks should be used whenever possible. Model-assisted judging is useful for flexible language, but every model-assisted score must store the judge model, prompt version, score, and explanation.
 
+## Correctness evaluator
+
+The first evaluator is deterministic. It compares normalized answer tokens with the reference answer, passes answers with at least 80% reference-token coverage, and supports cases where the expected behavior is `refuse`. Cases without a reference answer receive a basic non-empty-response check until a more specialized evaluator is available.
+
 ## Dataset requirements
 
 Datasets should include normal questions, difficult questions, no-answer cases, adversarial cases, tool-use cases, and previously failed cases. Each case must have a stable ID and category so that regressions can be tracked over time.

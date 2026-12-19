@@ -16,3 +16,4 @@
 - Added the Tool-Calling Assistant HTTP adapter with tool-call normalization, registry integration, and fixture-based tests.
 - Expanded the CLI runner with adapter listing, real-adapter selection, base URLs, conversation IDs, and optional authentication settings.
 - Added automatic evaluation-run timestamps, Git commit detection, adapter metadata, and explicit run metadata support.
+- Added the first deterministic correctness evaluator with answer overlap and expected-refusal checks.
