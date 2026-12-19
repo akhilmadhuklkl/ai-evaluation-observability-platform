@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AI Evaluation Observatory</title>
+    <link rel="stylesheet" href="/ui/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">PROJECT 14</p>
+        <h1>AI Evaluation Observatory</h1>
+      </div>
+      <button id="refresh-button" class="button secondary">Refresh runs</button>
+    </header>
+    <main class="layout">
+      <section class="panel runs-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">RUN HISTORY</p>
+            <h2>Evaluation runs</h2>
+          </div>
+          <span id="run-count" class="badge">0 runs</span>
+        </div>
+        <div id="status" class="status">Loading runs…</div>
+        <div id="runs" class="run-list"></div>
+      </section>
+      <section id="details" class="panel details-panel empty-state">
+        <p class="eyebrow">TRACE INSPECTION</p>
+        <h2>Select an evaluation run</h2>
+        <p>Choose a run to inspect its scores, metadata, and individual traces.</p>
+      </section>
+    </main>
+    <script src="/ui/app.js" defer></script>
+  </body>
+</html>

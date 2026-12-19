@@ -30,3 +30,4 @@
 - Added an optional Phoenix exporter boundary with disabled-by-default behavior and fixture-based tests.
 - Added SQLite persistence for complete evaluation runs, traces, and scores.
 - Added read-only FastAPI endpoints for run listing, run details, and trace inspection.
+- Added the custom browser UI foundation for run history, score summaries, and trace inspection. Streamlit is not used.
