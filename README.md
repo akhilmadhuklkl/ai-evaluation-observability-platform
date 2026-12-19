@@ -28,6 +28,7 @@ AI applications can produce plausible answers while still retrieving the wrong e
 
 - [Project scope](docs/project-scope.md)
 - [Requirements and success definition](docs/requirements.md)
+- [Initial integration targets](docs/integration-targets.md)
 - [Architecture](docs/architecture.md)
 - [Roadmap](docs/roadmap.md)
 - [Evaluation strategy](docs/evaluation-strategy.md)

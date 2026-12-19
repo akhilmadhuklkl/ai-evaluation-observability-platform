@@ -5,3 +5,4 @@
 - Created the Project 14 repository foundation.
 - Added scope, architecture, roadmap, evaluation, development, security, and contribution documentation.
 - Finalized the first-release requirements, constraints, user journey, and measurable success criteria.
+- Defined SourcePilot AI and Tool-Calling Assistant as the first integration targets and documented their adapter boundaries.

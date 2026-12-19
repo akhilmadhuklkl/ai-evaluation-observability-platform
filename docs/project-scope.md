@@ -37,6 +37,10 @@ Build a reusable, local-first quality-control layer for AI applications. A user 
 - Phoenix is the first observability backend; the export boundary must allow Langfuse later.
 - The project must avoid storing real customer data in examples or tests.
 
+## Initial integrations
+
+The first integrations are SourcePilot AI and Tool-Calling Assistant. Their adapter contracts and evaluation responsibilities are documented in [Initial Integration Targets](integration-targets.md). The core runner must remain independent of their internal implementation details.
+
 ## In scope
 
 - Local evaluation runner
