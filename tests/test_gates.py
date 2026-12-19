@@ -24,6 +24,28 @@ def test_minimum_score_gate_fails() -> None:
     assert "below minimum" in result.failures[0]
 
 
+def test_minimum_score_gate_applies_multiple_metric_thresholds() -> None:
+    run = run_with_score(0.9).model_copy(
+        update={
+            "scores": [
+                *run_with_score(0.9).scores,
+                EvaluationScore(
+                    metric="safety",
+                    value=0.95,
+                    passed=True,
+                    evaluator_name="test",
+                    evaluator_version="1",
+                ),
+            ]
+        }
+    )
+
+    result = check_minimum_scores(run, {"correctness": 0.8, "safety": 0.9})
+
+    assert result.passed is True
+    assert result.failures == []
+
+
 def test_regression_gate_fails_failed_results() -> None:
     regression = RegressionResult(
         baseline_run_id="00000000-0000-0000-0000-000000000001",
