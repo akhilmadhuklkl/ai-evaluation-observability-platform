@@ -1,0 +1,15 @@
+# Frontend
+
+The primary user interface is a Next.js 16 App Router application in `frontend/`. It uses TypeScript, Tailwind CSS v4, ESLint, and Turbopack. FastAPI remains the backend API and persistence boundary.
+
+## Local setup
+
+```powershell
+cd frontend
+npm install
+npm run dev
+```
+
+Open `http://localhost:3000`. Set `NEXT_PUBLIC_API_URL` when the FastAPI API is not running at `http://localhost:8000`.
+
+The Next.js application is the primary interface. The old `/ui/` static page remains only as a temporary backend smoke-test fallback during migration. Streamlit is not used.

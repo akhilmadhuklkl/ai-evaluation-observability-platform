@@ -1,0 +1,12 @@
+@import "tailwindcss";
+
+:root { --bg: #09101f; --surface: #121c32; --surface2: #1a2945; --border: #2e4065; --text: #edf3ff; --muted: #9eafd0; --accent: #88a6ff; --good: #66dba5; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: Inter, ui-sans-serif, system-ui, sans-serif; }
+button { border: 0; border-radius: 9px; background: var(--surface2); color: var(--text); cursor: pointer; font: inherit; padding: 10px 14px; }
+.shell { min-height: 100vh; } .topbar { align-items: center; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; padding: 28px 5vw; } h1 { margin: 0; font-size: clamp(1.5rem, 3vw, 2.3rem); } h2 { margin: 0 0 5px; } h3 { margin-top: 28px; }
+.eyebrow { color: var(--accent); font-size: 11px; font-weight: 800; letter-spacing: .16em; margin: 0 0 7px; } .muted { color: var(--muted); } .error { color: #ff9ba5; }
+.workspace { display: grid; gap: 20px; grid-template-columns: minmax(280px, 360px) 1fr; margin: 0 auto; max-width: 1500px; padding: 28px 5vw; } .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; } .runs { min-height: 560px; padding: 20px; } .detail { min-height: 560px; padding: 28px; }
+.heading { align-items: start; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; padding-bottom: 18px; } .heading span { color: var(--muted); } .run { border: 1px solid var(--border); display: block; margin-top: 10px; text-align: left; width: 100%; } .run.active, .run:hover { border-color: var(--accent); background: var(--surface2); } .run strong, .run small { display: block; } .run small { color: var(--muted); margin-top: 4px; }
+.metrics { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); margin: 24px 0; } .metrics article { background: #0e172a; border: 1px solid var(--border); border-radius: 10px; padding: 14px; } .metrics small { color: var(--muted); display: block; } .metrics b { display: block; font-size: 1.35rem; margin-top: 5px; } .trace { background: #0e172a; border: 1px solid var(--border); border-radius: 10px; margin-top: 10px; padding: 14px; } .trace summary { cursor: pointer; font-weight: 700; } pre { color: var(--muted); font-size: 12px; overflow: auto; white-space: pre-wrap; } .empty { align-items: center; display: grid; min-height: 500px; place-content: center; text-align: center; }
+@media (max-width: 800px) { .workspace { grid-template-columns: 1fr; } }
