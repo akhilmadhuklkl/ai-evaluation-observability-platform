@@ -13,3 +13,5 @@ npm run dev
 Open `http://localhost:3000`. Set `NEXT_PUBLIC_API_URL` when the FastAPI API is not running at `http://localhost:8000`.
 
 The Next.js application is the primary interface. The old `/ui/` static page remains only as a temporary backend smoke-test fallback during migration. Streamlit is not used.
+
+The dashboard displays metric health bars and an attention indicator when any score in the selected run fails. A later iteration will compare a selected candidate directly with a saved baseline through a dedicated comparison endpoint.

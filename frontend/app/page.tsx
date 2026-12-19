@@ -46,13 +46,21 @@ export default function Dashboard() {
   const average = selected?.scores.length
     ? selected.scores.reduce((sum, score) => sum + score.value, 0) / selected.scores.length
     : 0;
+  const groupedMetrics = selected?.scores.reduce<Record<string, { total: number; passed: number; average: number }>>((groups, score) => {
+    const current = groups[score.metric] ?? { total: 0, passed: 0, average: 0 };
+    current.total += 1;
+    current.passed += score.passed ? 1 : 0;
+    current.average += score.value;
+    groups[score.metric] = current;
+    return groups;
+  }, {}) ?? {};
 
   return (
     <main className="shell">
       <header className="topbar"><div><p className="eyebrow">PROJECT 14</p><h1>AI Evaluation Observatory</h1></div><button onClick={() => void loadRuns()}>Refresh runs</button></header>
       <div className="workspace">
         <aside className="panel runs"><div className="heading"><div><p className="eyebrow">RUN HISTORY</p><h2>Evaluation runs</h2></div><span>{runs.length}</span></div>{error && <p className="error">{error}</p>}{runs.map((run) => <button key={run.run_id} className={`run ${selected?.run_id === run.run_id ? "active" : ""}`} onClick={() => void selectRun(run)}><strong>{run.application}</strong><small>{run.dataset_id} · {new Date(run.started_at).toLocaleString()}</small></button>)}</aside>
-        <section className="panel detail">{selected ? <><p className="eyebrow">TRACE INSPECTION</p><h2>{selected.application}</h2><p className="muted">{selected.dataset_id} · version {selected.dataset_version}</p><div className="metrics"><article><small>Average score</small><b>{average.toFixed(3)}</b></article><article><small>Scores passed</small><b>{selected.scores.filter((score) => score.passed).length}/{selected.scores.length}</b></article><article><small>Traces</small><b>{traces.length}</b></article></div><h3>Traces</h3>{traces.map((trace) => <details className="trace" key={trace.case_id}><summary>{trace.case_id} · {trace.question}</summary><p>{trace.response?.answer ?? "No response"}</p><pre>{JSON.stringify(trace.events, null, 2)}</pre></details>)}</> : <div className="empty"><p className="eyebrow">TRACE INSPECTION</p><h2>Select an evaluation run</h2><p className="muted">Choose a run to inspect scores and traces.</p></div>}</section>
+        <section className="panel detail">{selected ? <><p className="eyebrow">TRACE INSPECTION</p><div className="title-row"><div><h2>{selected.application}</h2><p className="muted">{selected.dataset_id} · version {selected.dataset_version}</p></div><span className={selected.scores.every((score) => score.passed) ? "status good" : "status attention"}>{selected.scores.every((score) => score.passed) ? "Healthy" : "Attention needed"}</span></div><div className="metrics"><article><small>Average score</small><b>{average.toFixed(3)}</b></article><article><small>Scores passed</small><b>{selected.scores.filter((score) => score.passed).length}/{selected.scores.length}</b></article><article><small>Traces</small><b>{traces.length}</b></article></div><h3>Metric health</h3><div className="metric-bars">{Object.entries(groupedMetrics).map(([metric, item]) => { const score = item.average / item.total; return <div className="metric-bar" key={metric}><div className="metric-bar-label"><span>{metric}</span><strong className={item.passed === item.total ? "pass" : "fail"}>{score.toFixed(3)}</strong></div><div className="bar-track"><div className={item.passed === item.total ? "bar-fill good-fill" : "bar-fill attention-fill"} style={{ width: `${Math.max(2, score * 100)}%` }} /></div><small>{item.passed}/{item.total} cases passed</small></div>; })}</div><h3>Traces</h3>{traces.map((trace) => <details className="trace" key={trace.case_id}><summary>{trace.case_id} · {trace.question}</summary><p>{trace.response?.answer ?? "No response"}</p><pre>{JSON.stringify(trace.events, null, 2)}</pre></details>)}</> : <div className="empty"><p className="eyebrow">TRACE INSPECTION</p><h2>Select an evaluation run</h2><p className="muted">Choose a run to inspect scores and traces.</p></div>}</section>
       </div>
     </main>
   );
