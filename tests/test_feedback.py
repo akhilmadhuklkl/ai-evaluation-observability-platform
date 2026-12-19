@@ -64,3 +64,17 @@ def test_feedback_api_rejects_mismatched_run_id(tmp_path: Path, monkeypatch) -> 
 
     assert response.status_code == 400
     assert "does not match URL" in response.json()["detail"]
+
+
+def test_feedback_api_rejects_unknown_run(tmp_path: Path, monkeypatch) -> None:
+    store = SQLiteTraceStore(tmp_path / "feedback.db")
+    monkeypatch.setattr(runs, "_store", lambda: store)
+    run_id = "00000000-0000-0000-0000-000000000002"
+
+    response = TestClient(app).post(
+        f"/api/runs/{run_id}/feedback",
+        json={"run_id": run_id, "case_id": "case-1", "label": "needs_review"},
+    )
+
+    assert response.status_code == 404
+    assert response.json()["detail"] == "Evaluation run not found"
