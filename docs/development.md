@@ -14,6 +14,8 @@ Phoenix export is optional. Start Phoenix locally, set `PHOENIX_ENABLED=true`, a
 
 Langfuse export is also optional and disabled by default. Create a free Langfuse project, then construct `LangfuseExporter(enabled=True, public_key="...", secret_key="...", endpoint="https://cloud.langfuse.com")`. The exporter sends normalized traces to Langfuse's public ingestion endpoint; credentials are never committed to the repository.
 
+The CLI can export a run with `--langfuse --langfuse-public-key ... --langfuse-secret-key ...`. You can use `LANGFUSE_PUBLIC_KEY` and `LANGFUSE_SECRET_KEY` environment variables instead. Without `--langfuse`, no remote exporter is created.
+
 Evaluation runs can be persisted locally with `SQLiteTraceStore("data/evaluation.db")`. The store saves complete runs, including traces and scores, and supports lookup by run ID or recent-run listing by application.
 
 Start the API with `uvicorn app.main:app --reload` and inspect runs through `/api/runs`. The API currently provides read-only inspection; run creation remains owned by the evaluation runner.

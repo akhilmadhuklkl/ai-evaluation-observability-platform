@@ -18,6 +18,7 @@ from app.evaluation import (
     load_baseline,
     save_baseline,
 )
+from app.observability import LangfuseExporter
 from app.reports import write_markdown_report
 
 
@@ -45,6 +46,10 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--baseline", type=Path, help="optional baseline to compare against")
     parser.add_argument("--regression-tolerance", type=float, default=0.0)
     parser.add_argument("--fail-under", action="append", default=[], metavar="METRIC=VALUE")
+    parser.add_argument("--langfuse", action="store_true", help="export traces to Langfuse")
+    parser.add_argument("--langfuse-public-key", default=None)
+    parser.add_argument("--langfuse-secret-key", default=None)
+    parser.add_argument("--langfuse-endpoint", default="https://cloud.langfuse.com")
     return parser
 
 
@@ -56,7 +61,8 @@ def main() -> int:
             print(name)
         return 0
     missing = [
-        name for name in ("dataset", "dataset_id", "version", "output")
+        name
+        for name in ("dataset", "dataset_id", "version", "output")
         if getattr(args, name) is None
     ]
     if missing:
@@ -75,16 +81,26 @@ def main() -> int:
         adapter_options["auth_token"] = args.auth_token
     elif args.adapter == "sourcepilot":
         adapter_options["auth_token"] = os.getenv("SOURCEPILOT_AUTH_TOKEN")
-    run = EvaluationRunner(create_adapter(args.adapter, **adapter_options)).run(
+    exporters = []
+    if args.langfuse:
+        exporters.append(
+            LangfuseExporter(
+                endpoint=args.langfuse_endpoint,
+                public_key=args.langfuse_public_key or os.getenv("LANGFUSE_PUBLIC_KEY", ""),
+                secret_key=args.langfuse_secret_key or os.getenv("LANGFUSE_SECRET_KEY", ""),
+                enabled=True,
+            )
+        )
+    run = EvaluationRunner(
+        create_adapter(args.adapter, **adapter_options), exporters=exporters
+    ).run(
         dataset,
         context=AdapterContext(conversation_id=args.conversation_id),
         model_name=args.model_name,
         prompt_version=args.prompt_version,
         git_commit=args.git_commit,
         metadata=(
-            {"cli": True, "adapter_base_url": args.base_url}
-            if args.base_url
-            else {"cli": True}
+            {"cli": True, "adapter_base_url": args.base_url} if args.base_url else {"cli": True}
         ),
     )
     args.output.parent.mkdir(parents=True, exist_ok=True)

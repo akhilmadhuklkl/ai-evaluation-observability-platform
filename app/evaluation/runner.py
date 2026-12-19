@@ -5,7 +5,12 @@ from datetime import UTC, datetime
 
 from app.adapters import AdapterContext, AIApplicationAdapter
 from app.evaluation.scoring import evaluate_case
-from app.models import EvaluationDataset, EvaluationRun
+from app.models import EvaluationDataset, EvaluationRun, Trace
+
+
+class TraceExporter:
+    def export(self, trace: Trace) -> bool:
+        raise NotImplementedError
 
 
 class EvaluationRunnerError(RuntimeError):
@@ -15,8 +20,11 @@ class EvaluationRunnerError(RuntimeError):
 class EvaluationRunner:
     """Run every case in a dataset and collect normalized traces."""
 
-    def __init__(self, adapter: AIApplicationAdapter) -> None:
+    def __init__(
+        self, adapter: AIApplicationAdapter, *, exporters: list[TraceExporter] | None = None
+    ) -> None:
         self.adapter = adapter
+        self.exporters = exporters or []
 
     def run(
         self,
@@ -45,6 +53,13 @@ class EvaluationRunner:
                 )
                 raise EvaluationRunnerError(message) from exc
             traces.append(result.trace)
+            for exporter in self.exporters:
+                try:
+                    exporter.export(result.trace)
+                except Exception as exc:
+                    raise EvaluationRunnerError(
+                        f"trace exporter failed for case '{case.case_id}': {exc}"
+                    ) from exc
             case_scores, usage = evaluate_case(
                 case,
                 result.response,
