@@ -83,5 +83,5 @@ def test_cli_writes_human_readable_markdown_report(tmp_path: Path) -> None:
 
     content = markdown.read_text(encoding="utf-8")
     assert content.startswith("# Evaluation Report:")
-    assert "## Metric Summary" in content
-    assert "## Failed Cases" in content
+    assert "## Metrics" in content
+    assert "## Failed cases" in content
