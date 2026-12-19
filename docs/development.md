@@ -55,6 +55,8 @@ python scripts/run_evaluation.py `
   --output reports/sourcepilot-smoke.json
 ```
 
+For a quick dashboard demo, run `python scripts/seed_demo_run.py`. It stores one deterministic run in `data/evaluation.db` and is safe to repeat.
+
 The command writes an `EvaluationRun` JSON report containing the application, dataset metadata, and one trace per case. List available adapters with:
 
 Add `--markdown-output reports/run.md` to write a human-readable Markdown report with metric summaries, failed cases, and run metadata.

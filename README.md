@@ -67,6 +67,8 @@ npm run dev -- --hostname 0.0.0.0 --port 3100
 
 Open [http://localhost:3100](http://localhost:3100). The FastAPI health check is available at [http://localhost:8100/health](http://localhost:8100/health). Do not add trailing backslashes to PowerShell commands.
 
+To populate a fresh local dashboard with a deterministic demo run, execute `python scripts/seed_demo_run.py` from the repository root and click **Refresh runs** in the dashboard. This uses the fixture adapter only; it does not call an external model or require an API key.
+
 ## Design principle
 
 Use an existing open-source observability backend for trace storage and visualization where practical. Build the reusable evaluation, adapter, regression, and CI layers ourselves.
