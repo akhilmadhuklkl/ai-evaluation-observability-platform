@@ -18,6 +18,8 @@ The CLI can export a run with `--langfuse --langfuse-public-key ... --langfuse-s
 
 LLM-as-a-judge support is optional and provider-neutral. Pass a callable provider to `LLMJudge`; it must return JSON-like data with `value` from 0 to 1, `passed`, and an optional `explanation`. The built-in `DeterministicJudge` is available for offline tests and demos. No judge model or paid API is required by the default runner.
 
+For a local model, use `OllamaJudgeProvider(model="qwen2.5:0.5b")` with `LLMJudge`. Ollama must be running locally at `http://localhost:11434`; no cloud API key or paid subscription is needed. Ollama support is opt-in and does not change the default deterministic evaluation flow.
+
 Evaluation runs can be persisted locally with `SQLiteTraceStore("data/evaluation.db")`. The store saves complete runs, including traces and scores, and supports lookup by run ID or recent-run listing by application.
 
 Start the API with `uvicorn app.main:app --reload` and inspect runs through `/api/runs`. The API currently provides read-only inspection; run creation remains owned by the evaluation runner.
