@@ -26,7 +26,9 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="Run an AI application evaluation dataset")
     parser.add_argument("--adapter", default="fake", help="registered application adapter")
     parser.add_argument("--list-adapters", action="store_true", help="list adapters and exit")
-    parser.add_argument("--ci", action="store_true", help="run in CI mode with a default JSON artifact")
+    parser.add_argument(
+        "--ci", action="store_true", help="run in CI mode with a default JSON artifact"
+    )
     parser.add_argument("--base-url", default=None, help="target application base URL")
     parser.add_argument("--auth-token", default=None, help="optional SourcePilot bearer token")
     parser.add_argument("--conversation-id", default=None, help="conversation ID for chat adapters")
