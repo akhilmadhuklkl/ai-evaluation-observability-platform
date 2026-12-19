@@ -42,5 +42,5 @@
 - [x] Run comparison dashboard
 - [x] SourcePilot adapter
 - [x] Tool-Calling Assistant adapter
-- [ ] Langfuse exporter
+- [x] Langfuse exporter
 - [x] Human feedback annotations
