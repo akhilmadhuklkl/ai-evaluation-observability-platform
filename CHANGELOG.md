@@ -48,3 +48,4 @@
 - Completed Task 29 with CLI JSON-report contract coverage for metadata, scores, and traces.
 - Completed Task 30 with CLI Markdown-report coverage for metric summaries and failed cases.
 - Completed Task 31 with CLI coverage proving trusted baseline runs are saved and reloadable.
+- Completed Task 32 with CLI coverage for comparing a candidate evaluation run to a saved baseline.
