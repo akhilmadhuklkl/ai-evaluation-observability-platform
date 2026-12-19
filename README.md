@@ -35,6 +35,7 @@ AI applications can produce plausible answers while still retrieving the wrong e
 - [Architecture](docs/architecture.md)
 - [Roadmap](docs/roadmap.md)
 - [Sequential task plan](docs/task-plan.md)
+- [Original 74-task status](docs/original-task-status.md)
 - [Evaluation strategy](docs/evaluation-strategy.md)
 - [Development guide](docs/development.md)
 - [Legacy backend UI notes](app/ui/README.md)
