@@ -1,3 +1,5 @@
+import subprocess
+import sys
 from pathlib import Path
 
 import pytest
@@ -37,3 +39,34 @@ def test_load_baseline_rejects_invalid_json(tmp_path: Path) -> None:
 
     with pytest.raises(BaselineLoadError, match="invalid baseline"):
         load_baseline(path)
+
+
+def test_cli_saves_reloadable_baseline(tmp_path: Path) -> None:
+    output = tmp_path / "run.json"
+    baseline = tmp_path / "trusted.json"
+    subprocess.run(
+        [
+            sys.executable,
+            "scripts/run_evaluation.py",
+            "--adapter",
+            "fake",
+            "--dataset",
+            "datasets/synthetic_comprehensive.jsonl",
+            "--dataset-id",
+            "synthetic-comprehensive",
+            "--version",
+            "1.0",
+            "--output",
+            str(output),
+            "--save-baseline",
+            str(baseline),
+        ],
+        check=True,
+        capture_output=True,
+        text=True,
+    )
+
+    loaded = load_baseline(baseline)
+    assert loaded.dataset_id == "synthetic-comprehensive"
+    assert loaded.scores
+    assert loaded.traces

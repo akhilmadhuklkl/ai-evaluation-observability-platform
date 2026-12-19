@@ -47,3 +47,4 @@
 - Completed Task 28 with a unified score-contract regression test covering value, pass/fail, explanation, evaluator identity/version, and case ID.
 - Completed Task 29 with CLI JSON-report contract coverage for metadata, scores, and traces.
 - Completed Task 30 with CLI Markdown-report coverage for metric summaries and failed cases.
+- Completed Task 31 with CLI coverage proving trusted baseline runs are saved and reloadable.
