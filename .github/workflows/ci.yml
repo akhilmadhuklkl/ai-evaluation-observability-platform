@@ -19,6 +19,21 @@ jobs:
         run: pytest -q
       - name: Check backend formatting and lint
         run: ruff check .
+      - name: Compile Python sources
+        run: python -m compileall -q app scripts
+      - name: Run offline CI evaluation smoke test
+        run: >-
+          python scripts/run_evaluation.py --ci --adapter fake
+          --dataset datasets/synthetic_comprehensive.jsonl
+          --dataset-id synthetic-comprehensive --version 1.0
+          --fail-under tool_use=0.9
+      - name: Run regression comparison smoke test
+        run: >-
+          python scripts/run_evaluation.py --ci --adapter fake
+          --dataset datasets/synthetic_comprehensive.jsonl
+          --dataset-id synthetic-comprehensive --version 1.0
+          --save-baseline reports/ci-baseline.json
+          --baseline reports/ci-baseline.json
 
   frontend:
     runs-on: ubuntu-latest
