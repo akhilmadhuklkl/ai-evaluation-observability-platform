@@ -34,7 +34,9 @@ export default function Dashboard() {
     try {
       const response = await fetch(`${apiUrl}/api/runs?limit=100`);
       if (!response.ok) throw new Error(`API request failed (${response.status})`);
-      setRuns(await response.json());
+      const loadedRuns = await response.json() as Run[];
+      setRuns(loadedRuns);
+      if (!selected && loadedRuns.length > 0) void selectRun(loadedRuns[0]);
       setError(null);
     } catch (reason) {
       setError(reason instanceof Error ? reason.message : "Unable to load runs");
@@ -80,6 +82,7 @@ export default function Dashboard() {
 
   // The initial fetch synchronizes the client dashboard with the backend API.
   // eslint-disable-next-line react-hooks/set-state-in-effect
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(() => { void loadRuns(); }, []);
 
   async function checkBackend() { setBackendStatus("checking"); try { const response = await fetch(`${apiUrl}/health`); if (!response.ok) throw new Error(); setBackendStatus("online"); } catch { setBackendStatus("offline"); } }
