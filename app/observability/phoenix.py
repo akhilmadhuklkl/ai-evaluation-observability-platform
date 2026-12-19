@@ -53,7 +53,7 @@ class PhoenixExporter:
 
         if not self.enabled:
             return False
-        payload = self.build_payload(trace)
+        payload = self.build_otlp_payload(trace)
         if self._transport:
             self._transport("/v1/traces", payload)
             return True
@@ -67,3 +67,53 @@ class PhoenixExporter:
         except httpx.HTTPError as exc:
             raise PhoenixExportError("Phoenix trace export failed") from exc
         return True
+
+    @classmethod
+    def build_otlp_payload(cls, trace: Trace) -> dict[str, Any]:
+        """Build an OTLP/HTTP JSON resourceSpans payload for Phoenix."""
+
+        normalized = cls.build_payload(trace)
+        start_ns = int(trace.started_at.timestamp() * 1_000_000_000)
+        end_ns = int((trace.completed_at or trace.started_at).timestamp() * 1_000_000_000)
+        attributes = [
+            {"key": "ai.application", "value": {"stringValue": trace.application}},
+            {"key": "ai.case_id", "value": {"stringValue": trace.case_id}},
+            {"key": "ai.question", "value": {"stringValue": trace.question}},
+        ]
+        return {
+            "resourceSpans": [
+                {
+                    "resource": {
+                        "attributes": [
+                            {"key": "service.name", "value": {"stringValue": trace.application}}
+                        ]
+                    },
+                    "scopeSpans": [
+                        {
+                            "scope": {"name": "ai-evaluation-observability-platform"},
+                            "spans": [
+                                {
+                                    "traceId": trace.trace_id.hex,
+                                    "spanId": trace.trace_id.hex[:16],
+                                    "name": "ai.evaluation.trace",
+                                    "startTimeUnixNano": str(start_ns),
+                                    "endTimeUnixNano": str(end_ns),
+                                    "attributes": attributes,
+                                    "events": [
+                                        {
+                                            "name": "normalized.trace",
+                                            "attributes": [
+                                                {
+                                                    "key": "payload",
+                                                    "value": {"stringValue": str(normalized)},
+                                                }
+                                            ],
+                                        }
+                                    ],
+                                }
+                            ],
+                        }
+                    ],
+                }
+            ]
+        }
