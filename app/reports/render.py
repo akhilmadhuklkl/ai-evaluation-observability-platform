@@ -39,7 +39,10 @@ def render_markdown(run: EvaluationRun) -> str:
         lines.extend(["| Case | Metric | Score | Explanation |", "|---|---|---:|---|"])
         for score in failures:
             explanation = score.explanation.replace("|", "\\|")
-            lines.append(f"| {score.case_id or 'unknown'} | {score.metric} | {score.value:.3f} | {explanation} |")
+            lines.append(
+                f"| {score.case_id or 'unknown'} | {score.metric} | "
+                f"{score.value:.3f} | {explanation} |"
+            )
 
     lines.extend(["", "## Run metadata", "", "```json"])
     import json

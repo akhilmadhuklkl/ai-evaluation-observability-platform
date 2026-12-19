@@ -44,6 +44,10 @@ Operational metrics are deterministic and do not call a billing provider. Token 
 
 The evaluation runner applies the deterministic evaluators to every case and stores scores with the case ID that produced them. It also aggregates token counts and latency in run metadata. A `max_latency_ms` value in run metadata enables the latency score for that run.
 
+## Baseline runs
+
+A baseline is a saved, trusted evaluation run. It contains the dataset version, application, scores, traces, Git commit, and run metadata. Baselines are immutable by convention: create a new baseline file when the expected behavior intentionally changes rather than overwriting historical evidence.
+
 ## Dataset requirements
 
 Datasets should include normal questions, difficult questions, no-answer cases, adversarial cases, tool-use cases, and previously failed cases. Each case must have a stable ID and category so that regressions can be tracked over time.

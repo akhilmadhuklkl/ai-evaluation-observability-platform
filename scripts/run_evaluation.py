@@ -10,7 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from app.adapters import AdapterContext
 from app.adapters.registry import ADAPTER_FACTORIES, create_adapter
 from app.datasets import load_jsonl_dataset
-from app.evaluation import EvaluationRunner
+from app.evaluation import EvaluationRunner, save_baseline
 from app.reports import write_markdown_report
 
 
@@ -30,6 +30,11 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--git-commit", default=None)
     parser.add_argument("--output", type=Path, help="JSON report output path")
     parser.add_argument("--markdown-output", type=Path, help="optional Markdown report output path")
+    parser.add_argument(
+        "--save-baseline",
+        type=Path,
+        help="optional path to save this run as a baseline",
+    )
     return parser
 
 
@@ -76,6 +81,8 @@ def main() -> int:
     args.output.write_text(run.model_dump_json(indent=2), encoding="utf-8")
     if args.markdown_output:
         write_markdown_report(run, args.markdown_output)
+    if args.save_baseline:
+        save_baseline(run, args.save_baseline)
     print(f"Evaluation completed: {len(run.traces)} cases -> {args.output}")
     return 0
 

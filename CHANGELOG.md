@@ -24,3 +24,4 @@
 - Added latency, token-usage, and estimated-cost metrics with configurable thresholds and pricing.
 - Connected deterministic evaluators and operational usage aggregation to every evaluation run.
 - Added Markdown evaluation reports with metric summaries, failed cases, and run metadata.
+- Added validated baseline save/load support and a CLI option to save trusted evaluation runs.

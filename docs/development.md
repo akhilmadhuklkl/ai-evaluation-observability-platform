@@ -43,6 +43,8 @@ The command writes an `EvaluationRun` JSON report containing the application, da
 
 Add `--markdown-output reports/run.md` to write a human-readable Markdown report with metric summaries, failed cases, and run metadata.
 
+Save a trusted run as a baseline with `--save-baseline baselines/sourcepilot.json`. A baseline is a complete validated `EvaluationRun` and can later be compared with a candidate run.
+
 Each run also records the adapter name, model name when supplied, prompt version when supplied, Git commit when available, start and completion timestamps, and safe execution metadata. Pass `--git-commit` to override automatic Git detection for CI or an external build system.
 
 ```powershell
