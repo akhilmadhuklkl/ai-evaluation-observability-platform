@@ -81,8 +81,7 @@ export default function Dashboard() {
   }
 
   // The initial fetch synchronizes the client dashboard with the backend API.
-  // eslint-disable-next-line react-hooks/set-state-in-effect
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+  // eslint-disable-next-line react-hooks/set-state-in-effect, react-hooks/exhaustive-deps
   useEffect(() => { void loadRuns(); }, []);
 
   async function checkBackend() { setBackendStatus("checking"); try { const response = await fetch(`${apiUrl}/health`); if (!response.ok) throw new Error(); setBackendStatus("online"); } catch { setBackendStatus("offline"); } }
