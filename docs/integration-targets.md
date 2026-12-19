@@ -70,6 +70,8 @@ The core evaluation runner must not import internal modules from either applicat
 
 The executable contract is `AIApplicationAdapter.run(case, context)`. It returns an `ApplicationRunResult` containing a `NormalizedAIResponse` and a `Trace`. Adapters may use `AdapterContext` for request, conversation, channel, and application metadata.
 
+Adapters should use `normalize_response()` when translating an application payload. It accepts common aliases such as `text`, `content`, `sources`, `documents`, and token-count fields, while ensuring the core receives one consistent response model. Trace events should be created with `build_trace_event()` so timing, input, output, and error fields have the same shape.
+
 ## Integration rules
 
 1. Adapters must be optional and independently testable.
