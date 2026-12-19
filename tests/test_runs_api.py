@@ -48,3 +48,16 @@ def test_run_api_lists_traces_and_returns_404(tmp_path: Path, monkeypatch) -> No
     assert traces.status_code == 200
     assert traces.json()[0]["case_id"] == "case-1"
     assert missing.status_code == 404
+
+
+def test_run_api_applies_application_filter_and_limit(tmp_path: Path, monkeypatch) -> None:
+    store = SQLiteTraceStore(tmp_path / "runs.db")
+    for application in ("alpha", "alpha", "beta"):
+        store.save_run(EvaluationRun(application=application, dataset_id="demo", dataset_version="1"))
+    monkeypatch.setattr(runs, "_store", lambda: store)
+
+    response = TestClient(app).get("/api/runs", params={"application": "alpha", "limit": 1})
+
+    assert response.status_code == 200
+    assert len(response.json()) == 1
+    assert response.json()[0]["application"] == "alpha"
