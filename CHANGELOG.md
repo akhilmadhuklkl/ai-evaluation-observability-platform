@@ -42,3 +42,4 @@
 - Added an optional, disabled-by-default Langfuse ingestion exporter with credential validation and fixture-based tests.
 - Added Task 24's optional provider-neutral LLM-as-a-judge boundary with strict structured output validation and an offline deterministic judge fixture.
 - Added Task 25's optional Ollama judge provider for local JSON-mode evaluation models without paid APIs.
+- Completed Task 26 with an offline end-to-end workflow test covering dataset loading, evaluation, judging, SQLite persistence, and Markdown reporting without external APIs.

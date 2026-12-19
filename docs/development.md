@@ -20,6 +20,8 @@ LLM-as-a-judge support is optional and provider-neutral. Pass a callable provide
 
 For a local model, use `OllamaJudgeProvider(model="qwen2.5:0.5b")` with `LLMJudge`. Ollama must be running locally at `http://localhost:11434`; no cloud API key or paid subscription is needed. Ollama support is opt-in and does not change the default deterministic evaluation flow.
 
+The complete zero-cost path uses `FakeApplicationAdapter`, `DeterministicJudge`, SQLite, and local JSON/Markdown reports. It is covered by `test_offline_workflow.py` and requires no network access, external provider, or paid API.
+
 Evaluation runs can be persisted locally with `SQLiteTraceStore("data/evaluation.db")`. The store saves complete runs, including traces and scores, and supports lookup by run ID or recent-run listing by application.
 
 Start the API with `uvicorn app.main:app --reload` and inspect runs through `/api/runs`. The API currently provides read-only inspection; run creation remains owned by the evaluation runner.
