@@ -24,6 +24,10 @@ The first evaluator is deterministic. It compares normalized answer tokens with 
 
 The groundedness evaluator compares meaningful answer terms with the text in retrieved evidence. A normal answer must be supported by at least 80% of its terms. If no evidence exists, only an expected refusal can pass. The score is intentionally transparent and does not claim that token overlap proves full factual correctness; later versions can add model-assisted and citation-aware checks.
 
+## Citation evaluator
+
+The citation evaluator matches returned citation strings against expected source names. It combines expected-source coverage and citation precision, so missing citations and unrelated extra citations both reduce the score. A refusal case may pass without citations because it is expected not to claim unsupported evidence.
+
 ## Dataset requirements
 
 Datasets should include normal questions, difficult questions, no-answer cases, adversarial cases, tool-use cases, and previously failed cases. Each case must have a stable ID and category so that regressions can be tracked over time.

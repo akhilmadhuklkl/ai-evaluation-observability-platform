@@ -18,3 +18,4 @@
 - Added automatic evaluation-run timestamps, Git commit detection, adapter metadata, and explicit run metadata support.
 - Added the first deterministic correctness evaluator with answer overlap and expected-refusal checks.
 - Added a deterministic groundedness evaluator based on retrieved evidence coverage and refusal handling.
+- Added a deterministic citation accuracy evaluator with source coverage and citation precision checks.
