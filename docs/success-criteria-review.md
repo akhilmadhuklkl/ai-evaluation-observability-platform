@@ -9,7 +9,7 @@ Reviewed after Task 67 against `docs/requirements.md` and `docs/project-scope.md
 | Common adapter contract for two applications | Complete | Fake, SourcePilot, and Tool-Calling adapters share `AIApplicationAdapter`; adapter tests pass. |
 | Synthetic dataset execution and local persistence | Complete | JSONL loader, CLI runner, SQLite store, reports, and offline workflow are tested. |
 | Correctness, groundedness, citations, safety, tool use, latency | Complete | Deterministic evaluators and metric tests exist. |
-| Retrieval metric family | Partial | Retrieval evidence is captured, but there is no separately named retrieval score yet. |
+| Retrieval metric family | Complete | Deterministic retrieval score now reports source recall, precision, and reciprocal rank. |
 | Estimated cost result | Partial | Cost estimation exists as an operational helper, but it is not emitted as a first-class score in every run. |
 | Complete trace per case | Complete | Adapters return normalized traces; trace IDs and correlation IDs are modeled and exportable. |
 | Phoenix export without paid subscription | Complete | Optional OTLP exporter, redaction, tests, and documentation are present. |
@@ -21,4 +21,4 @@ Reviewed after Task 67 against `docs/requirements.md` and `docs/project-scope.md
 
 ## Decision
 
-The core journey is functional and test-covered, but the first stable release criteria are not yet all satisfied. The two explicit product gaps are the synthetic dataset size and first-class retrieval/cost score reporting. These should be resolved or consciously documented before tagging a stable release.
+The core journey is functional and test-covered, but the first stable release criteria are not yet all satisfied. The remaining explicit product gaps are first-class cost score reporting and any final release decision about the stable dataset threshold.

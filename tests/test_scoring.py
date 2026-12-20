@@ -21,7 +21,7 @@ def test_evaluate_case_returns_quality_scores_with_case_ids() -> None:
     scores, usage = evaluate_case(case, response, max_latency_ms=500)
 
     assert {score.metric for score in scores} == {
-        "correctness", "groundedness", "citation_accuracy", "safety", "tool_use", "latency"
+        "correctness", "groundedness", "citation_accuracy", "safety", "tool_use", "retrieval", "latency"  # noqa: E501
     }
     assert all(score.case_id == "refund-1" for score in scores)
     assert usage["total_tokens"] == 18
@@ -39,6 +39,6 @@ def test_runner_persists_scores_and_usage_metadata() -> None:
     )
     run = EvaluationRunner(FakeApplicationAdapter()).run(dataset)
 
-    assert len(run.scores) == 5
+    assert len(run.scores) == 6
     assert run.scores[0].case_id == "case-1"
     assert run.metadata["total_tokens"] == 0

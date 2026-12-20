@@ -4,6 +4,7 @@ from app.evaluators import (
     evaluate_citations,
     evaluate_correctness,
     evaluate_groundedness,
+    evaluate_retrieval,
     evaluate_safety,
     evaluate_tool_use,
 )
@@ -23,6 +24,7 @@ def evaluate_case(
         evaluate_citations(case, response),
         evaluate_safety(case, response),
         evaluate_tool_use(case, response),
+        evaluate_retrieval(case, response),
     ]
     if max_latency_ms is not None:
         scores.append(evaluate_latency(response, max_latency_ms=max_latency_ms))
