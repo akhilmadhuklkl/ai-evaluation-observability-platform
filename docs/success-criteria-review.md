@@ -10,7 +10,7 @@ Reviewed after Task 67 against `docs/requirements.md` and `docs/project-scope.md
 | Synthetic dataset execution and local persistence | Complete | JSONL loader, CLI runner, SQLite store, reports, and offline workflow are tested. |
 | Correctness, groundedness, citations, safety, tool use, latency | Complete | Deterministic evaluators and metric tests exist. |
 | Retrieval metric family | Complete | Deterministic retrieval score now reports source recall, precision, and reciprocal rank. |
-| Estimated cost result | Partial | Cost estimation exists as an operational helper, but it is not emitted as a first-class score in every run. |
+| Estimated cost result | Complete with configuration | `evaluate_cost()` emits a first-class budget score when pricing and `max_cost_usd` are configured; the default offline path remains price-free. |
 | Complete trace per case | Complete | Adapters return normalized traces; trace IDs and correlation IDs are modeled and exportable. |
 | Phoenix export without paid subscription | Complete | Optional OTLP exporter, redaction, tests, and documentation are present. |
 | Baseline comparison and failing CI gate | Complete | Baselines, regression comparison, thresholds, and explicit `--ci` behavior are tested. |
@@ -21,4 +21,4 @@ Reviewed after Task 67 against `docs/requirements.md` and `docs/project-scope.md
 
 ## Decision
 
-The core journey is functional and test-covered, but the first stable release criteria are not yet all satisfied. The remaining explicit product gaps are first-class cost score reporting and any final release decision about the stable dataset threshold.
+The core journey is functional and test-covered, but the first stable release criteria are not yet all satisfied. The remaining release decision is whether the stable release should require a larger default dataset or treat the current 61-case matrix as sufficient.

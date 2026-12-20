@@ -66,3 +66,26 @@ def evaluate_latency(
         evaluator_name="deterministic-latency",
         evaluator_version=evaluator_version,
     )
+
+
+def evaluate_cost(
+    response: NormalizedAIResponse,
+    *,
+    max_cost_usd: float,
+    input_cost_per_million: float = 0.0,
+    output_cost_per_million: float = 0.0,
+    evaluator_version: str = "1.0.0",
+) -> EvaluationScore:
+    """Score estimated model cost against a caller-supplied budget."""
+    cost = estimate_cost(
+        response,
+        input_cost_per_million=input_cost_per_million,
+        output_cost_per_million=output_cost_per_million,
+    )
+    passed = cost <= max_cost_usd
+    value = 1.0 if passed else max(0.0, round(max_cost_usd / cost, 3)) if cost else 1.0
+    return EvaluationScore(
+        metric="cost", value=value, passed=passed,
+        explanation=f"Estimated cost ${cost:.8f}; budget ${max_cost_usd:.8f}.",
+        evaluator_name="deterministic-cost", evaluator_version=evaluator_version,
+    )

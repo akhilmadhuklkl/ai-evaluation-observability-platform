@@ -12,7 +12,7 @@ The deterministic evaluator returns scores in the inclusive range `0.0` to `1.0`
 | `tool_use` | Expected tool coverage, precision, and basic call structure | Combined score is at least 0.8 and calls are well formed |
 | `latency` | Response latency against a configured maximum | Latency is available and does not exceed the limit |
 
-Operational usage is also extracted from normalized responses: input tokens, output tokens, total tokens, and latency. `estimate_cost()` can calculate an approximate cost when the caller supplies provider pricing; the platform does not assume a price or require a paid provider.
+Operational usage is also extracted from normalized responses: input tokens, output tokens, total tokens, and latency. `estimate_cost()` calculates an approximate cost when the caller supplies provider pricing, and `evaluate_cost()` turns that estimate into a first-class budget score when `max_cost_usd` is configured. The platform does not assume a price or require a paid provider.
 
 ## Interpretation
 
