@@ -1,0 +1,38 @@
+# External provider integration guide
+
+External providers are optional integrations behind adapter and exporter boundaries. The core evaluation path can run with the fake adapter, SQLite, deterministic evaluators, and local reports without a cloud account or paid API.
+
+## SourcePilot
+
+Use the SourcePilot adapter for a local or remote HTTP answer service:
+
+```powershell
+python scripts/run_evaluation.py `
+  --adapter sourcepilot `
+  --base-url http://localhost:8001 `
+  --auth-token $env:SOURCEPILOT_AUTH_TOKEN `
+  --dataset datasets/sourcepilot_smoke.jsonl
+```
+
+The adapter sends `POST /answer` with `question`, `limit`, and optional conversation context. It normalizes the answer, citations, retrieved evidence, usage, model mode, and latency into platform models. Use `SOURCEPILOT_AUTH_TOKEN` instead of putting a token in a committed command or file.
+
+## Tool-Calling Assistant
+
+Use the tool-calling adapter against a local service:
+
+```powershell
+python scripts/run_evaluation.py `
+  --adapter tool-calling `
+  --base-url http://localhost:8000 `
+  --dataset datasets/synthetic_comprehensive.jsonl
+```
+
+It sends `POST /chat` with a message and conversation ID, then normalizes the response text and tool metadata into response and tool-call trace events.
+
+## Langfuse export
+
+Langfuse export is opt-in. Pass `--langfuse` and provide `LANGFUSE_PUBLIC_KEY` and `LANGFUSE_SECRET_KEY`, or pass the CLI flags directly. Credentials are used only by the CLI exporter and must never be placed in `frontend/.env.local` or any `NEXT_PUBLIC_*` variable.
+
+## Operational rules
+
+Use timeouts, keep integrations behind interfaces, and test HTTP adapters with injected transports. Provider errors should be visible as controlled failures and should not silently alter local evaluation scores. Redaction is applied at trace-export boundaries; nevertheless, avoid sending real customer data unless the provider and retention policy have been approved.

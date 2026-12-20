@@ -44,6 +44,7 @@ AI applications can produce plausible answers while still retrieving the wrong e
 - [Evaluation metric guide](docs/metrics.md)
 - [Phoenix integration guide](docs/phoenix.md)
 - [Ollama local judge guide](docs/ollama.md)
+- [External provider integration guide](docs/external-providers.md)
 - [Legacy backend UI notes](app/ui/README.md)
 - [Frontend guide](docs/frontend.md)
 - [Sample evaluation dataset](datasets/sourcepilot_smoke.jsonl)
