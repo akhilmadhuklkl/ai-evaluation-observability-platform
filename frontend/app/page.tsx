@@ -14,6 +14,7 @@ type Run = {
 };
 
 type Trace = { case_id: string; question: string; response?: { answer?: string }; events: unknown[] };
+type CatalogItem = { application?: string; dataset_id?: string; run_count: number };
 
 const apiUrl = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8100";
 
@@ -28,14 +29,22 @@ export default function Dashboard() {
   const [runSearch, setRunSearch] = useState("");
   const [copiedRunId, setCopiedRunId] = useState(false);
   const [loadingRuns, setLoadingRuns] = useState(false);
+  const [applications, setApplications] = useState<CatalogItem[]>([]);
+  const [datasets, setDatasets] = useState<CatalogItem[]>([]);
 
   async function loadRuns() {
     setLoadingRuns(true);
     try {
-      const response = await fetch(`${apiUrl}/api/runs?limit=100`);
-      if (!response.ok) throw new Error(`API request failed (${response.status})`);
-      const loadedRuns = await response.json() as Run[];
+      const [runsResponse, applicationsResponse, datasetsResponse] = await Promise.all([
+        fetch(`${apiUrl}/api/runs?limit=100`),
+        fetch(`${apiUrl}/api/applications?limit=100`),
+        fetch(`${apiUrl}/api/datasets?limit=100`),
+      ]);
+      if (!runsResponse.ok || !applicationsResponse.ok || !datasetsResponse.ok) throw new Error("Unable to load dashboard data");
+      const loadedRuns = await runsResponse.json() as Run[];
       setRuns(loadedRuns);
+      setApplications(await applicationsResponse.json() as CatalogItem[]);
+      setDatasets(await datasetsResponse.json() as CatalogItem[]);
       if (!selected && loadedRuns.length > 0) void selectRun(loadedRuns[0]);
       setError(null);
     } catch (reason) {
@@ -101,11 +110,19 @@ export default function Dashboard() {
     return groups;
   }, {}) ?? {};
   const visibleRuns = runs.filter((run) => `${run.application} ${run.dataset_id} ${run.run_id}`.toLowerCase().includes(runSearch.toLowerCase()));
+  const passedScores = runs.flatMap((run) => run.scores);
+  const passRate = passedScores.length ? passedScores.filter((score) => score.passed).length / passedScores.length : 0;
 
   return (
     <main className="shell">
       <header className="topbar"><div className="brand"><div className="brand-mark">✦</div><div><p className="eyebrow">AI QUALITY CONSOLE</p><h1>TraceLens</h1><p className="subtitle">Evaluation and observability for reliable AI</p></div></div><div className="topbar-actions"><input className="run-search" value={runSearch} onChange={(event) => setRunSearch(event.target.value)} placeholder="Search runs…" aria-label="Search runs" /><span className={`backend-status ${backendStatus}`}><i />{backendStatus === "checking" ? "Connecting" : backendStatus === "online" ? "API connected" : "API offline"}</span><button className="ghost-button" onClick={() => void checkBackend()} disabled={backendStatus === "checking"}>Check API</button><button className="ghost-button" onClick={() => void copyRunId()} disabled={!selected}>{copiedRunId ? "Copied" : "Copy run ID"}</button><button className="ghost-button" onClick={() => void exportRun()} disabled={!selected}>Export JSON</button><button onClick={() => void loadRuns()} disabled={loadingRuns}>{loadingRuns ? "Loading…" : "Refresh runs"}</button></div></header>
       <div className="workspace">
+        <section className="overview-strip" aria-label="Dashboard summary">
+          <article className="overview-card"><span>Applications</span><strong>{applications.length}</strong><small>tracked in the workspace</small></article>
+          <article className="overview-card"><span>Datasets</span><strong>{datasets.length}</strong><small>versions evaluated</small></article>
+          <article className="overview-card"><span>Total runs</span><strong>{runs.length}</strong><small>latest evaluations</small></article>
+          <article className="overview-card"><span>Pass rate</span><strong>{(passRate * 100).toFixed(1)}%</strong><small>across recorded scores</small></article>
+        </section>
         <aside className="panel runs"><div className="heading"><div><p className="eyebrow">RUN HISTORY</p><h2>Evaluation runs</h2></div><span>{visibleRuns.length}</span></div>{error && <p className="error">{error}</p>}{loadingRuns ? <div className="run-loading"><span /><span /><span /></div> : visibleRuns.map((run) => <button key={run.run_id} className={`run ${selected?.run_id === run.run_id ? "active" : ""}`} onClick={() => void selectRun(run)}><strong>{run.application}</strong><small>{run.dataset_id} · {new Date(run.started_at).toLocaleString()}</small></button>)}</aside>
         <section className="panel detail">{selected ? <><p className="eyebrow">TRACE INSPECTION</p><div className="title-row"><div><h2>{selected.application}</h2><p className="muted">{selected.dataset_id} · version {selected.dataset_version}</p></div><span className={selected.scores.every((score) => score.passed) ? "status good" : "status attention"}>{selected.scores.every((score) => score.passed) ? "Healthy" : "Attention needed"}</span></div><div className="metrics"><article><small>Average score</small><b>{average.toFixed(3)}</b></article><article><small>Scores passed</small><b>{selected.scores.filter((score) => score.passed).length}/{selected.scores.length}</b></article><article><small>Traces</small><b>{traces.length}</b></article></div><h3>Compare with baseline</h3><div className="compare-controls"><select value={baselineId} onChange={(event) => setBaselineId(event.target.value)}><option value="">Select baseline run</option>{runs.filter((run) => run.run_id !== selected.run_id).map((run) => <option key={run.run_id} value={run.run_id}>{run.application} · {run.dataset_id} · {new Date(run.started_at).toLocaleDateString()}</option>)}</select><button onClick={() => void compareWithBaseline()} disabled={!baselineId}>Compare</button></div>{comparison.length > 0 && <div className="comparison-table">{comparison.map((item) => <div className="comparison-row" key={item.metric}><span>{item.metric}</span><span>{item.baseline_value.toFixed(3)} → {item.candidate_value.toFixed(3)}</span><strong className={item.passed ? "pass" : "fail"}>{item.delta >= 0 ? "+" : ""}{item.delta.toFixed(3)} {item.passed ? "PASS" : "REGRESSION"}</strong></div>)}</div>}<h3>Metric health</h3><div className="metric-bars">{Object.entries(groupedMetrics).map(([metric, item]) => { const score = item.average / item.total; return <div className="metric-bar" key={metric}><div className="metric-bar-label"><span>{metric}</span><strong className={item.passed === item.total ? "pass" : "fail"}>{score.toFixed(3)}</strong></div><div className="bar-track"><div className={item.passed === item.total ? "bar-fill good-fill" : "bar-fill attention-fill"} style={{ width: `${Math.max(2, score * 100)}%` }} /></div><small>{item.passed}/{item.total} cases passed</small></div>; })}</div><h3>Traces</h3>{traces.map((trace) => <details className="trace" key={trace.case_id}><summary>{trace.case_id} · {trace.question}</summary><p>{trace.response?.answer ?? "No response"}</p><pre>{JSON.stringify(trace.events, null, 2)}</pre></details>)}</> : <div className="empty"><p className="eyebrow">TRACE INSPECTION</p><h2>Select an evaluation run</h2><p className="muted">Choose a run to inspect scores and traces.</p></div>}</section>
       </div>
