@@ -96,3 +96,4 @@
 - Added configurable first-class cost scoring against caller-supplied token pricing and budgets.
 - Added a credential-safe live adapter smoke-test command for SourcePilot and Tool-Calling services.
 - Added feedback analytics badges to the dashboard review panel.
+- Added a dedicated visual regression-analysis page with metric delta bars and pass/fail summaries.
