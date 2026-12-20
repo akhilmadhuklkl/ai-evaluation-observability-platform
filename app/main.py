@@ -4,6 +4,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 
+from app.api.catalog import router as catalog_router
 from app.api.runs import router as runs_router
 from app.config import get_settings
 
@@ -22,6 +23,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 app.include_router(runs_router)
+app.include_router(catalog_router)
 app.mount("/ui", StaticFiles(directory="app/ui", html=True), name="ui")
 
 

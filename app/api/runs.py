@@ -3,7 +3,7 @@
 from fastapi import APIRouter, HTTPException, Query
 
 from app.evaluation import compare_runs
-from app.models import EvaluationRun, HumanFeedback
+from app.models import EvaluationRun, EvaluationScore, HumanFeedback, RegressionResult
 from app.storage import SQLiteTraceStore
 
 router = APIRouter(prefix="/api/runs", tags=["evaluation-runs"])
@@ -54,18 +54,41 @@ def list_traces(run_id: str) -> list[dict[str, object]]:
     return [trace.model_dump(mode="json") for trace in run.traces]
 
 
+@router.get("/{run_id}/scores", response_model=list[EvaluationScore])
+def list_scores(run_id: str) -> list[EvaluationScore]:
+    """Return the metric scores recorded for one evaluation run."""
+
+    run = _store().get_run(run_id)
+    if run is None:
+        raise HTTPException(status_code=404, detail="Evaluation run not found")
+    return run.scores
+
+
+@router.get("/{run_id}/traces/{trace_id}")
+def get_trace(run_id: str, trace_id: str) -> dict[str, object]:
+    """Return one trace belonging to an evaluation run."""
+
+    run = _store().get_run(run_id)
+    if run is None:
+        raise HTTPException(status_code=404, detail="Evaluation run not found")
+    trace = next((item for item in run.traces if str(item.trace_id) == trace_id), None)
+    if trace is None:
+        raise HTTPException(status_code=404, detail="Trace not found")
+    return trace.model_dump(mode="json")
+
+
 @router.get("/{candidate_id}/compare/{baseline_id}")
 def compare_run_to_baseline(
     candidate_id: str,
     baseline_id: str,
     tolerance: float = Query(default=0.0, ge=0),
-) -> list[dict[str, object]]:
+ ) -> list[RegressionResult]:
     candidate = _store().get_run(candidate_id)
     baseline = _store().get_run(baseline_id)
     if candidate is None or baseline is None:
         raise HTTPException(status_code=404, detail="Candidate or baseline run not found")
     try:
         results = compare_runs(baseline, candidate, tolerance=tolerance)
-        return [result.model_dump(mode="json") for result in results]
+        return results
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
