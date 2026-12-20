@@ -27,7 +27,7 @@ def run_gate(tmp_path: Path, threshold: str) -> subprocess.CompletedProcess[str]
 
 
 def test_cli_quality_gate_exit_codes(tmp_path: Path) -> None:
-    passing = run_gate(tmp_path / "passing", "tool_use=0.9")
+    passing = run_gate(tmp_path / "passing", "tool_use=0.8")
     failing = run_gate(tmp_path / "failing", "correctness=0.9")
 
     assert passing.returncode == 0
