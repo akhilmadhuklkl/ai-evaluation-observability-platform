@@ -41,6 +41,7 @@ AI applications can produce plausible answers while still retrieving the wrong e
 - [Local setup guide](docs/setup.md)
 - [Application adapter guide](docs/adapters.md)
 - [Evaluation dataset guide](docs/datasets.md)
+- [Evaluation metric guide](docs/metrics.md)
 - [Legacy backend UI notes](app/ui/README.md)
 - [Frontend guide](docs/frontend.md)
 - [Sample evaluation dataset](datasets/sourcepilot_smoke.jsonl)
