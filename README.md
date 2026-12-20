@@ -47,6 +47,7 @@ AI applications can produce plausible answers while still retrieving the wrong e
 - [Quality gate record](docs/quality-gate.md)
 - [Release checklist](docs/release-checklist.md)
 - [Repository review](docs/repository-review.md)
+- [Public publication review](docs/publication-review.md)
 - [Legacy backend UI notes](app/ui/README.md)
 - [Frontend guide](docs/frontend.md)
 - [Sample evaluation dataset](datasets/sourcepilot_smoke.jsonl)
