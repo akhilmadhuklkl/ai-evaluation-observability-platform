@@ -57,3 +57,4 @@
 - Completed Task 38 by documenting and verifying the optional Phoenix integration boundary.
 - Completed Task 39 with an OTLP/HTTP `resourceSpans` payload for Phoenix trace export.
 - Completed Task 40 by adding correlation IDs to traces and Phoenix observability attributes.
+- Completed Task 41 with reusable recursive trace redaction applied at Phoenix and Langfuse export boundaries.

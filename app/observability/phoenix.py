@@ -11,6 +11,7 @@ from typing import Any
 import httpx
 
 from app.models import Trace
+from app.observability.redaction import redact_value
 
 
 class PhoenixExportError(RuntimeError):
@@ -37,7 +38,7 @@ class PhoenixExporter:
     def build_payload(trace: Trace) -> dict[str, Any]:
         """Convert a platform trace to a stable export payload."""
 
-        return {
+        return redact_value({
             "trace_id": str(trace.trace_id),
             "correlation_id": trace.correlation_id,
             "application": trace.application,
@@ -47,7 +48,7 @@ class PhoenixExporter:
             "completed_at": trace.completed_at.isoformat() if trace.completed_at else None,
             "events": [event.model_dump(mode="json") for event in trace.events],
             "response": trace.response.model_dump(mode="json") if trace.response else None,
-        }
+        })
 
     def export(self, trace: Trace) -> bool:
         """Export one trace, returning False when the exporter is disabled."""

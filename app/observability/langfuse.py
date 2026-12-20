@@ -7,6 +7,7 @@ from typing import Any
 import httpx
 
 from app.models import Trace
+from app.observability.redaction import redact_value
 
 
 class LangfuseExportError(RuntimeError):
@@ -36,7 +37,7 @@ class LangfuseExporter:
     @staticmethod
     def build_payload(trace: Trace) -> dict[str, Any]:
         response = trace.response.model_dump(mode="json") if trace.response else None
-        return {
+        return redact_value({
             "batch": [
                 {
                     "id": str(trace.trace_id),
@@ -53,7 +54,7 @@ class LangfuseExporter:
                     },
                 }
             ]
-        }
+        })
 
     def export(self, trace: Trace) -> bool:
         if not self.enabled:
