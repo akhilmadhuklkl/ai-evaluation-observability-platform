@@ -33,3 +33,34 @@ class CompositeTraceExporter:
                 exporter.export(trace)
                 attempted = True
         return attempted
+
+
+class TraceExportError(RuntimeError):
+    """Raised after an exporter fails all configured attempts."""
+
+
+class RetryingTraceExporter:
+    """Add bounded retries to any exporter implementing TraceExporter."""
+
+    def __init__(self, exporter: TraceExporter, *, max_attempts: int = 3) -> None:
+        if max_attempts < 1:
+            raise ValueError("max_attempts must be at least 1")
+        self.exporter = exporter
+        self.max_attempts = max_attempts
+
+    @property
+    def enabled(self) -> bool:
+        return self.exporter.enabled
+
+    def export(self, trace: Trace) -> bool:
+        if not self.enabled:
+            return False
+        last_error: Exception | None = None
+        for _ in range(self.max_attempts):
+            try:
+                return self.exporter.export(trace)
+            except Exception as exc:  # exporter boundaries must isolate vendor failures
+                last_error = exc
+        raise TraceExportError(
+            f"trace export failed after {self.max_attempts} attempts"
+        ) from last_error
