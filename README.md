@@ -39,6 +39,7 @@ AI applications can produce plausible answers while still retrieving the wrong e
 - [Evaluation strategy](docs/evaluation-strategy.md)
 - [Development guide](docs/development.md)
 - [Local setup guide](docs/setup.md)
+- [Application adapter guide](docs/adapters.md)
 - [Legacy backend UI notes](app/ui/README.md)
 - [Frontend guide](docs/frontend.md)
 - [Sample evaluation dataset](datasets/sourcepilot_smoke.jsonl)

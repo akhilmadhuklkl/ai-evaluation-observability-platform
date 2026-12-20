@@ -77,3 +77,4 @@
 - Completed Task 58 with indexed, offset-based evaluation-run pagination for scalable history retrieval.
 - Completed Task 59 with an end-to-end API workflow test covering runs, scores, traces, and feedback.
 - Completed Task 60 with a complete local setup guide for backend, dashboard, authentication, and verification.
+- Completed Task 61 with application adapter contract, normalization, registration, and testing documentation.
