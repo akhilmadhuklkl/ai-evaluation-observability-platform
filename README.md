@@ -46,6 +46,7 @@ AI applications can produce plausible answers while still retrieving the wrong e
 - [Ollama local judge guide](docs/ollama.md)
 - [External provider integration guide](docs/external-providers.md)
 - [Practical examples](examples/README.md)
+- [Success criteria review](docs/success-criteria-review.md)
 - [Legacy backend UI notes](app/ui/README.md)
 - [Frontend guide](docs/frontend.md)
 - [Sample evaluation dataset](datasets/sourcepilot_smoke.jsonl)
