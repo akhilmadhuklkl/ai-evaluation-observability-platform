@@ -94,3 +94,4 @@
 - Added first-class deterministic retrieval scoring using recall, precision, and reciprocal rank.
 - Updated metric and success-criteria documentation to reflect the first-class retrieval score.
 - Added configurable first-class cost scoring against caller-supplied token pricing and budgets.
+- Added a credential-safe live adapter smoke-test command for SourcePilot and Tool-Calling services.

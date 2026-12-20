@@ -36,3 +36,14 @@ Langfuse export is opt-in. Pass `--langfuse` and provide `LANGFUSE_PUBLIC_KEY` a
 ## Operational rules
 
 Use timeouts, keep integrations behind interfaces, and test HTTP adapters with injected transports. Provider errors should be visible as controlled failures and should not silently alter local evaluation scores. Redaction is applied at trace-export boundaries; nevertheless, avoid sending real customer data unless the provider and retention policy have been approved.
+
+## Live smoke test
+
+After starting an approved local service, run one case through the real adapter:
+
+```powershell
+python scripts/smoke_adapter.py --adapter sourcepilot --base-url http://localhost:8001 --auth-token $env:SOURCEPILOT_AUTH_TOKEN
+python scripts/smoke_adapter.py --adapter tool-calling --base-url http://localhost:8000
+```
+
+The command prints only adapter identity, whether an answer exists, the trace ID, and event count. It does not print tokens or the full response. CI should continue using injected-transport tests because live services are intentionally optional.
