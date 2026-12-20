@@ -90,3 +90,4 @@
 - Completed Task 71 with a release checklist covering product readiness, quality, security, and repository review.
 - Completed Task 73 with a tracked-file, secret-scan, remote, tag, and documentation-link repository review.
 - Completed Task 74 with final verification that the repository is publicly published on GitHub.
+- Expanded the synthetic evaluation matrix to 61 cases across required quality and safety categories.
