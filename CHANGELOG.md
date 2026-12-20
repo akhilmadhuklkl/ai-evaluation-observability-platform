@@ -83,3 +83,4 @@
 - Completed Task 64 with Phoenix configuration, OTLP export, redaction, failure, and verification documentation.
 - Completed Task 65 with Ollama local judge setup, response contract, privacy, and offline verification documentation.
 - Completed Task 66 with external provider adapter, exporter, credential, and security guidance.
+- Completed Task 67 with practical offline, baseline, judge, adapter, and trace-export examples.
