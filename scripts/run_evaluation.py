@@ -48,6 +48,9 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument("--baseline", type=Path, help="optional baseline to compare against")
     parser.add_argument("--regression-tolerance", type=float, default=0.0)
+    parser.add_argument("--max-cost-usd", type=float, default=None)
+    parser.add_argument("--input-cost-per-million", type=float, default=0.0)
+    parser.add_argument("--output-cost-per-million", type=float, default=0.0)
     parser.add_argument("--fail-under", action="append", default=[], metavar="METRIC=VALUE")
     parser.add_argument("--langfuse", action="store_true", help="export traces to Langfuse")
     parser.add_argument("--langfuse-public-key", default=None)
@@ -104,9 +107,13 @@ def main() -> int:
         model_name=args.model_name,
         prompt_version=args.prompt_version,
         git_commit=args.git_commit,
-        metadata=(
-            {"cli": True, "adapter_base_url": args.base_url} if args.base_url else {"cli": True}
-        ),
+        metadata={
+            "cli": True,
+            **({"adapter_base_url": args.base_url} if args.base_url else {}),
+            **({"max_cost_usd": args.max_cost_usd} if args.max_cost_usd is not None else {}),
+            "input_cost_per_million": args.input_cost_per_million,
+            "output_cost_per_million": args.output_cost_per_million,
+        },
     )
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(run.model_dump_json(indent=2), encoding="utf-8")

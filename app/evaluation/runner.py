@@ -66,6 +66,9 @@ class EvaluationRunner:
                 case,
                 result.response,
                 max_latency_ms=(metadata or {}).get("max_latency_ms"),
+                max_cost_usd=(metadata or {}).get("max_cost_usd"),
+                input_cost_per_million=float((metadata or {}).get("input_cost_per_million", 0.0)),
+                output_cost_per_million=float((metadata or {}).get("output_cost_per_million", 0.0)),
             )
             if judge is not None:
                 case_scores.append(judge.evaluate(case, result.response))

@@ -46,4 +46,4 @@ python scripts/smoke_adapter.py --adapter sourcepilot --base-url http://localhos
 python scripts/smoke_adapter.py --adapter tool-calling --base-url http://localhost:8000
 ```
 
-The command prints only adapter identity, whether an answer exists, the trace ID, and event count. It does not print tokens or the full response. CI should continue using injected-transport tests because live services are intentionally optional.
+The command prints only adapter identity, whether an answer exists, the trace ID, and event count. It does not print tokens or the full response. CI should continue using injected-transport tests because live services are intentionally optional. During the post-release check, neither `http://127.0.0.1:8001/answer` nor `http://127.0.0.1:8000/chat` responded, so live-service verification remains pending.

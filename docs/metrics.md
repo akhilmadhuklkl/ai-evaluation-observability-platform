@@ -19,3 +19,5 @@ Operational usage is also extracted from normalized responses: input tokens, out
 These are deterministic, transparent baseline metrics rather than universal truth judgments. Token overlap can miss paraphrases, groundedness depends on the evidence text supplied by the adapter, and citation matching is intentionally simple. Use representative datasets and human feedback to validate whether thresholds are appropriate. Version evaluator behavior when changing formulas, thresholds, or refusal rules so comparisons remain meaningful.
 
 The full metric set is configured by `evaluate_case()`. Latency is included only when a `max_latency_ms` threshold is supplied.
+
+The CLI enables cost scoring with `--max-cost-usd`, `--input-cost-per-million`, and `--output-cost-per-million`. This makes budget enforcement explicit in reports and CI while keeping pricing opt-in.
