@@ -88,3 +88,4 @@
 - Completed Task 69 with a passing full backend, offline CI, lint, compile, and frontend production quality gate.
 - Completed Task 70 with a finalized README covering current capabilities, workflow, setup, and release status.
 - Completed Task 71 with a release checklist covering product readiness, quality, security, and repository review.
+- Completed Task 73 with a tracked-file, secret-scan, remote, tag, and documentation-link repository review.
