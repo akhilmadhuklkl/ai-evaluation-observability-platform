@@ -63,3 +63,4 @@
 - Completed Task 44 with aggregated overview metrics showing average quality, pass rate, and sample counts.
 - Completed Task 45 with dedicated URL-based evaluation run details pages for metadata, scores, and traces.
 - Completed Task 46 with dedicated trace detail pages for correlation IDs, responses, timelines, and event payloads.
+- Completed Task 47 with a responsive SVG quality trend chart for recent evaluation runs.
