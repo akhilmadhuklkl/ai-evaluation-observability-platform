@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Prepared the v0.1.2 maintenance release by removing generated local artifacts, ignoring Next.js agent metadata and logs, and restoring the sequential task plan as superseded historical context.
 - Created the Project 14 repository foundation.
 - Added scope, architecture, roadmap, evaluation, development, security, and contribution documentation.
 - Finalized the first-release requirements, constraints, user journey, and measurable success criteria.
