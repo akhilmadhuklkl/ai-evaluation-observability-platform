@@ -80,3 +80,4 @@
 - Completed Task 61 with application adapter contract, normalization, registration, and testing documentation.
 - Completed Task 62 with evaluation dataset schema, validation, versioning, and execution documentation.
 - Completed Task 63 with definitions, pass behavior, and interpretation guidance for evaluation metrics.
+- Completed Task 64 with Phoenix configuration, OTLP export, redaction, failure, and verification documentation.
