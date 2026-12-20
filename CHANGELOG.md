@@ -95,3 +95,4 @@
 - Updated metric and success-criteria documentation to reflect the first-class retrieval score.
 - Added configurable first-class cost scoring against caller-supplied token pricing and budgets.
 - Added a credential-safe live adapter smoke-test command for SourcePilot and Tool-Calling services.
+- Added feedback analytics badges to the dashboard review panel.
