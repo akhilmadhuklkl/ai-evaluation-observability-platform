@@ -83,7 +83,10 @@ export default function Dashboard() {
   async function compareWithBaseline() {
     if (!selected || !baselineId) return;
     const response = await fetch(`${apiUrl}/api/runs/${selected.run_id}/compare/${baselineId}`);
-    if (response.ok) setComparison(await response.json());
+    if (response.ok) {
+      setComparison(await response.json());
+      window.open(`/runs/${selected.run_id}/regressions/${baselineId}`, "_blank", "noopener,noreferrer");
+    }
   }
 
   async function exportRun() {

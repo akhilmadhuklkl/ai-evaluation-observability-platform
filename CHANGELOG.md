@@ -97,3 +97,4 @@
 - Added a credential-safe live adapter smoke-test command for SourcePilot and Tool-Calling services.
 - Added feedback analytics badges to the dashboard review panel.
 - Added a dedicated visual regression-analysis page with metric delta bars and pass/fail summaries.
+- Wired dashboard baseline comparison to open the dedicated visual regression analysis in a new tab.
