@@ -64,3 +64,4 @@
 - Completed Task 45 with dedicated URL-based evaluation run details pages for metadata, scores, and traces.
 - Completed Task 46 with dedicated trace detail pages for correlation IDs, responses, timelines, and event payloads.
 - Completed Task 47 with a responsive SVG quality trend chart for recent evaluation runs.
+- Completed Task 48 with application, dataset, search, and reset filters powering the dashboard views.
