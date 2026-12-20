@@ -71,3 +71,4 @@
 - Completed Task 52 with a common vendor-neutral TraceExporter protocol for Phoenix and Langfuse.
 - Completed Task 53 with a composite vendor-neutral exporter for multi-destination trace fan-out.
 - Completed Task 54 with bounded exporter retries and explicit exhausted-attempt errors.
+- Completed Task 55 with optional X-API-Key authentication for all /api routes.
