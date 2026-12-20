@@ -32,6 +32,21 @@ def list_feedback(run_id: str, case_id: str | None = None) -> list[HumanFeedback
     return _store().list_feedback(run_id, case_id=case_id)
 
 
+@router.get("/{run_id}/feedback/summary")
+def feedback_summary(run_id: str) -> dict[str, object]:
+    """Return aggregate human-feedback counts for one evaluation run."""
+
+    if _store().get_run(run_id) is None:
+        raise HTTPException(status_code=404, detail="Evaluation run not found")
+    feedback = _store().list_feedback(run_id)
+    by_label: dict[str, int] = {}
+    by_case: dict[str, int] = {}
+    for item in feedback:
+        by_label[item.label.value] = by_label.get(item.label.value, 0) + 1
+        by_case[item.case_id] = by_case.get(item.case_id, 0) + 1
+    return {"run_id": run_id, "total": len(feedback), "by_label": by_label, "by_case": by_case}
+
+
 @router.get("", response_model=list[EvaluationRun])
 def list_runs(
     application: str | None = None,
