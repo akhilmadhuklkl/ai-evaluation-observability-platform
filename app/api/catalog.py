@@ -6,8 +6,19 @@ from typing import Any
 from fastapi import APIRouter, Query
 
 from app.api import runs as runs_api
+from app.models import FeedbackLabel
 
 router = APIRouter(prefix="/api", tags=["catalog"])
+
+
+@router.get("/feedback/labels")
+def list_feedback_labels() -> list[dict[str, str]]:
+    """Return the canonical labels accepted by the human feedback API."""
+
+    return [
+        {"value": label.value, "label": label.value.replace("_", " ").title()}
+        for label in FeedbackLabel
+    ]
 
 
 @router.get("/applications")

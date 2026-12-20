@@ -66,3 +66,4 @@
 - Completed Task 47 with a responsive SVG quality trend chart for recent evaluation runs.
 - Completed Task 48 with application, dataset, search, and reset filters powering the dashboard views.
 - Completed Task 49 with documented human feedback review workflow and API validation behavior.
+- Completed Task 50 with a canonical feedback-label metadata endpoint and validation test.
