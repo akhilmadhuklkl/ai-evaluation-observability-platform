@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Completed live verification for SourcePilot and Tool-Calling Assistant, including Qdrant-backed SourcePilot evaluation and the corrected Tool-Calling port `8003`.
 - Fixed direct execution of `scripts/smoke_adapter.py` by ensuring the repository package is importable from the script entry point.
 - Prepared the v0.1.2 maintenance release by removing generated local artifacts, ignoring Next.js agent metadata and logs, and restoring the sequential task plan as superseded historical context.
 - Removed the obsolete task-plan document at the project's request.
