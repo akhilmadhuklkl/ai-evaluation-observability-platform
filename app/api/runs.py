@@ -51,8 +51,9 @@ def feedback_summary(run_id: str) -> dict[str, object]:
 def list_runs(
     application: str | None = None,
     limit: int = Query(default=50, ge=1, le=200),
+    offset: int = Query(default=0, ge=0),
 ) -> list[EvaluationRun]:
-    return _store().list_runs(application=application, limit=limit)
+    return _store().list_runs(application=application, limit=limit, offset=offset)
 
 
 @router.get("/{run_id}", response_model=EvaluationRun)

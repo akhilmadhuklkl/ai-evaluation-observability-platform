@@ -35,6 +35,7 @@ class SQLiteTraceStore:
                 );
                 CREATE INDEX IF NOT EXISTS idx_runs_application ON evaluation_runs(application);
                 CREATE INDEX IF NOT EXISTS idx_runs_dataset ON evaluation_runs(dataset_id);
+                CREATE INDEX IF NOT EXISTS idx_runs_started_at ON evaluation_runs(started_at DESC);
                 CREATE TABLE IF NOT EXISTS human_feedback (
                     feedback_id TEXT PRIMARY KEY,
                     run_id TEXT NOT NULL,
@@ -77,7 +78,9 @@ class SQLiteTraceStore:
             ).fetchone()
         return EvaluationRun.model_validate_json(row["payload"]) if row else None
 
-    def list_runs(self, *, application: str | None = None, limit: int = 50) -> list[EvaluationRun]:
+    def list_runs(
+        self, *, application: str | None = None, limit: int = 50, offset: int = 0
+    ) -> list[EvaluationRun]:
         """List recent runs, optionally filtered by application."""
 
         query = "SELECT payload FROM evaluation_runs"
@@ -85,8 +88,8 @@ class SQLiteTraceStore:
         if application:
             query += " WHERE application = ?"
             parameters = (application,)
-        query += " ORDER BY started_at DESC LIMIT ?"
-        parameters += (limit,)
+        query += " ORDER BY started_at DESC LIMIT ? OFFSET ?"
+        parameters += (limit, offset)
         with self._connect() as connection:
             rows = connection.execute(query, parameters).fetchall()
         return [EvaluationRun.model_validate_json(row["payload"]) for row in rows]
