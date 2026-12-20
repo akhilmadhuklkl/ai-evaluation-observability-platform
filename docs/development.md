@@ -79,7 +79,7 @@ Each run also records the adapter name, model name when supplied, prompt version
 python scripts/run_evaluation.py --list-adapters
 ```
 
-Run SourcePilot against a local API with `--adapter sourcepilot --base-url http://localhost:8001`. If authentication is enabled, provide `--auth-token` or set `SOURCEPILOT_AUTH_TOKEN`. Run the Tool-Calling Assistant with `--adapter tool-calling --base-url http://localhost:8000`.
+Run SourcePilot against a local API with `--adapter sourcepilot --base-url http://localhost:8001`. If authentication is enabled, provide `--auth-token` or set `SOURCEPILOT_AUTH_TOKEN`. Run the Tool-Calling Assistant with `--adapter tool-calling --base-url http://localhost:8003`; port `8000` is reserved by PostgreSQL in the local development environment.
 
 ## Quality commands
 

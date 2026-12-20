@@ -23,7 +23,7 @@ Use the tool-calling adapter against a local service:
 ```powershell
 python scripts/run_evaluation.py `
   --adapter tool-calling `
-  --base-url http://localhost:8000 `
+  --base-url http://localhost:8003 `
   --dataset datasets/synthetic_comprehensive.jsonl
 ```
 
@@ -43,7 +43,7 @@ After starting an approved local service, run one case through the real adapter:
 
 ```powershell
 python scripts/smoke_adapter.py --adapter sourcepilot --base-url http://localhost:8001 --auth-token $env:SOURCEPILOT_AUTH_TOKEN
-python scripts/smoke_adapter.py --adapter tool-calling --base-url http://localhost:8000
+python scripts/smoke_adapter.py --adapter tool-calling --base-url http://localhost:8003
 ```
 
-The command prints only adapter identity, whether an answer exists, the trace ID, and event count. It does not print tokens or the full response. CI should continue using injected-transport tests because live services are intentionally optional. During the post-release check, neither `http://127.0.0.1:8001/answer` nor `http://127.0.0.1:8000/chat` responded, so live-service verification remains pending.
+The command prints only adapter identity, whether an answer exists, the trace ID, and event count. It does not print tokens or the full response. CI should continue using injected-transport tests because live services are intentionally optional. The Tool-Calling Assistant smoke test was verified successfully on `http://127.0.0.1:8003/chat`. SourcePilot was reachable on `http://127.0.0.1:8001`, but its `/answer` endpoint returned `503` because its Qdrant vector store was unavailable; start Qdrant before rerunning that smoke test. Port `8000` is reserved by the local PostgreSQL service and is not used for Tool-Calling verification.
