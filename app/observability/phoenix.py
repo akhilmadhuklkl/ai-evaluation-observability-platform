@@ -11,6 +11,7 @@ from typing import Any
 import httpx
 
 from app.models import Trace
+from app.observability.base import TraceExporter
 from app.observability.redaction import redact_value
 
 
@@ -18,7 +19,7 @@ class PhoenixExportError(RuntimeError):
     """Raised when a trace cannot be exported to Phoenix."""
 
 
-class PhoenixExporter:
+class PhoenixExporter(TraceExporter):
     """Export normalized traces to a local Phoenix OTLP HTTP endpoint."""
 
     def __init__(

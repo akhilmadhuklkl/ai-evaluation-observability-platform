@@ -7,6 +7,7 @@ from typing import Any
 import httpx
 
 from app.models import Trace
+from app.observability.base import TraceExporter
 from app.observability.redaction import redact_value
 
 
@@ -14,7 +15,7 @@ class LangfuseExportError(RuntimeError):
     """Raised when a trace cannot be exported to Langfuse."""
 
 
-class LangfuseExporter:
+class LangfuseExporter(TraceExporter):
     """Send normalized traces to Langfuse without making it a core dependency."""
 
     def __init__(
