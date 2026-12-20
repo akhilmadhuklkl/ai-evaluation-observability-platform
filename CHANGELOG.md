@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Fixed direct execution of `scripts/smoke_adapter.py` by ensuring the repository package is importable from the script entry point.
 - Prepared the v0.1.2 maintenance release by removing generated local artifacts, ignoring Next.js agent metadata and logs, and restoring the sequential task plan as superseded historical context.
 - Removed the obsolete task-plan document at the project's request.
 - Created the Project 14 repository foundation.
