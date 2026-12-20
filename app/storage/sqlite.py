@@ -1,6 +1,7 @@
 """SQLite persistence for evaluation runs, traces, and scores."""
 
 import sqlite3
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 from app.models import EvaluationRun, HumanFeedback
@@ -115,3 +116,28 @@ class SQLiteTraceStore:
         with self._connect() as connection:
             rows = connection.execute(query, parameters).fetchall()
         return [HumanFeedback.model_validate_json(row["payload"]) for row in rows]
+
+    def purge_runs_older_than(self, *, retention_days: int, now: datetime | None = None) -> int:
+        """Delete runs and feedback older than the retention window.
+
+        A zero-day value is rejected so callers cannot accidentally purge all data.
+        """
+
+        if retention_days < 1:
+            raise ValueError("retention_days must be at least 1 for a purge")
+        reference = now or datetime.now(UTC)
+        cutoff = (reference - timedelta(days=retention_days)).isoformat()
+        with self._connect() as connection:
+            run_ids = connection.execute(
+                "SELECT run_id FROM evaluation_runs WHERE started_at < ?", (cutoff,)
+            ).fetchall()
+            ids = [row["run_id"] for row in run_ids]
+            if ids:
+                placeholders = ", ".join("?" for _ in ids)
+                connection.execute(
+                    f"DELETE FROM human_feedback WHERE run_id IN ({placeholders})", ids
+                )
+                connection.execute(
+                    f"DELETE FROM evaluation_runs WHERE run_id IN ({placeholders})", ids
+                )
+            return len(ids)

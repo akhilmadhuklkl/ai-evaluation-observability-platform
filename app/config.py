@@ -18,6 +18,7 @@ class Settings(BaseSettings):
     ollama_model: str = "qwen2.5:0.5b"
     log_level: str = Field(default="INFO", pattern="^(DEBUG|INFO|WARNING|ERROR|CRITICAL)$")
     api_key: str = ""
+    retention_days: int = Field(default=0, ge=0)
 
 
 @lru_cache

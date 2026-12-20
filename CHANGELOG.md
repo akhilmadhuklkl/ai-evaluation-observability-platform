@@ -73,3 +73,4 @@
 - Completed Task 54 with bounded exporter retries and explicit exhausted-attempt errors.
 - Completed Task 55 with optional X-API-Key authentication for all /api routes.
 - Completed Task 56 with security tests for authentication, CORS restrictions, and sensitive-data redaction.
+- Completed Task 57 with explicit privacy documentation and safe SQLite run/feedback retention cleanup.
