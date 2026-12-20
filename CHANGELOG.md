@@ -62,3 +62,4 @@
 - Completed Task 43 with an initial Next.js dashboard connected to live catalog and evaluation-run APIs.
 - Completed Task 44 with aggregated overview metrics showing average quality, pass rate, and sample counts.
 - Completed Task 45 with dedicated URL-based evaluation run details pages for metadata, scores, and traces.
+- Completed Task 46 with dedicated trace detail pages for correlation IDs, responses, timelines, and event payloads.
