@@ -4,7 +4,7 @@ Use this checklist before creating a stable local release or publishing the repo
 
 ## Product readiness
 
-- [x] Requirements, architecture, and sequential task plan are documented.
+- [x] Requirements and architecture are documented.
 - [x] Backend evaluation, reports, baselines, regression gates, and API are tested.
 - [x] Custom Next.js dashboard builds successfully without Streamlit.
 - [x] Phoenix, Langfuse, Ollama, authentication, redaction, and retention guidance is documented.
