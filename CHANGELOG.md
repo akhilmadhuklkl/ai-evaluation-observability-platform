@@ -60,3 +60,4 @@
 - Completed Task 41 with reusable recursive trace redaction applied at Phoenix and Langfuse export boundaries.
 - Completed Task 42 with REST endpoints for application and dataset catalogs, run scores, individual traces, and regression results.
 - Completed Task 43 with an initial Next.js dashboard connected to live catalog and evaluation-run APIs.
+- Completed Task 44 with aggregated overview metrics showing average quality, pass rate, and sample counts.
