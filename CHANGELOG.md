@@ -86,3 +86,4 @@
 - Completed Task 67 with practical offline, baseline, judge, adapter, and trace-export examples.
 - Completed Task 68 with an evidence-based review of the first-release success criteria and remaining gaps.
 - Completed Task 69 with a passing full backend, offline CI, lint, compile, and frontend production quality gate.
+- Completed Task 70 with a finalized README covering current capabilities, workflow, setup, and release status.

@@ -2,15 +2,13 @@
 
 [![CI](https://github.com/akhilmadhuklkl/ai-evaluation-observability-platform/actions/workflows/ci.yml/badge.svg)](https://github.com/akhilmadhuklkl/ai-evaluation-observability-platform/actions/workflows/ci.yml)
 
-Project 14 in my AI Engineering learning journey.
-
-A local-first, vendor-neutral platform for evaluating and observing AI applications. It will connect to existing projects, collect traces, measure answer quality, detect regressions, and enforce quality gates in CI.
+A local-first, vendor-neutral platform for evaluating and observing AI applications. It connects to existing projects, collects traces, measures answer quality, detects regressions, and enforces quality gates in CI.
 
 ## Why this project exists
 
 AI applications can produce plausible answers while still retrieving the wrong evidence, selecting the wrong tool, leaking information, or becoming slower and more expensive. This project makes those behaviors measurable.
 
-## Planned capabilities
+## Included capabilities
 
 - Common adapters for RAG, agent, and tool-calling applications
 - Trace and span collection using OpenTelemetry/OpenInference-compatible concepts
@@ -25,7 +23,7 @@ AI applications can produce plausible answers while still retrieving the wrong e
 
 ## Project status
 
-🚧 Local development phase — the evaluation, observability, regression, feedback, and dashboard foundations are implemented incrementally. Deployment is intentionally out of scope for the current milestone.
+🚧 Local development phase — the evaluation, observability, regression, feedback, security, and dashboard foundations are implemented and tested. Deployment is intentionally out of scope for the current milestone. See the [success-criteria review](docs/success-criteria-review.md) for remaining release gaps.
 
 ## Documentation
 
@@ -81,6 +79,8 @@ npm run dev -- --hostname 0.0.0.0 --port 3100
 
 Open [http://localhost:3100](http://localhost:3100). The FastAPI health check is available at [http://localhost:8100/health](http://localhost:8100/health). Do not add trailing backslashes to PowerShell commands.
 
+For prerequisites, environment variables, authentication, verification, and troubleshooting, read the [local setup guide](docs/setup.md).
+
 ## Automated quality checks
 
 Every push to `master` and every pull request runs the backend test suite and Ruff checks, followed by the frontend ESLint and production build checks.
@@ -90,6 +90,20 @@ To populate a fresh local dashboard with a deterministic demo run, execute `pyth
 ## Design principle
 
 Use an existing open-source observability backend for trace storage and visualization where practical. Build the reusable evaluation, adapter, regression, and CI layers ourselves.
+
+## Core workflow
+
+1. Create a versioned JSONL dataset.
+2. Select an adapter and run the CLI evaluation.
+3. Review JSON/Markdown reports and persist the run in SQLite.
+4. Inspect scores and traces in the Next.js dashboard.
+5. Compare a candidate with a baseline and enforce thresholds in CI.
+
+The default path uses the fake adapter, deterministic evaluators, SQLite, and local reports. It requires no paid subscription, cloud model, or mandatory API key.
+
+## API and dashboard
+
+The FastAPI API exposes runs, scores, traces, applications, datasets, regression results, human feedback, authentication, and health checks. The custom Next.js dashboard provides overview metrics, charts, filters, run details, trace details, comparisons, exports, and human review. Streamlit is not used.
 
 ## License
 
